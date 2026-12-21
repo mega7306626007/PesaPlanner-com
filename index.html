@@ -207,9 +207,15 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
    respects prefers-reduced-motion.
 ============================================================= */
 .theme-toggle{position:relative;overflow:visible}
-.theme-toggle .cord-svg{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:1}
-.theme-toggle .cord-path{fill:none;stroke-width:3;stroke-linecap:round;transition:none}
-.theme-toggle .knob{position:fixed;z-index:2;width:10px;height:10px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow-glow);transition:none;pointer-events:none}
+.cord-svg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:102}
+.cord-shadow{fill:none;stroke:rgba(4,9,20,.78);stroke-width:7;stroke-linecap:round}
+.cord-path{fill:none;stroke:url(#cord-metal);stroke-width:4;stroke-linecap:round}
+.cord-highlight{fill:none;stroke:rgba(255,245,206,.75);stroke-width:1;stroke-linecap:round}
+.cord-anchor{fill:url(#cord-metal);stroke:#744b12;stroke-width:1}
+.knob{position:fixed;z-index:103;width:24px;height:28px;border:1px solid #fff0b2;border-radius:48% 48% 50% 50%;background:radial-gradient(ellipse at 30% 23%,#fff8d8 0,#f6cf63 25%,#d99b20 68%,#85580f 100%);box-shadow:0 7px 14px rgba(0,0,0,.34),inset 1px 2px 3px rgba(255,255,255,.65),inset -3px -5px 6px rgba(85,48,0,.35);transition:transform .15s ease,box-shadow .15s ease;pointer-events:auto;touch-action:none;cursor:grab}
+.knob:active{transform:scale(.9);box-shadow:0 3px 7px rgba(0,0,0,.34),inset 1px 2px 3px rgba(255,255,255,.65),inset -3px -5px 6px rgba(85,48,0,.35);cursor:grabbing}
+.knob::before{content:'';position:absolute;top:-6px;left:50%;width:8px;height:8px;transform:translateX(-50%);border:1px solid #b8852b;border-radius:3px 3px 1px 1px;background:linear-gradient(90deg,#9a691d,#fff0b2 42%,#b77a15)}
+.knob::after{content:'';position:absolute;top:4px;left:5px;width:4px;height:10px;border-radius:50%;background:rgba(255,255,255,.66);filter:blur(.5px);pointer-events:none}
 .theme-toggle .theme-toggle-icon,.theme-toggle .theme-toggle-label{position:relative;z-index:3}
 
 /* ============================================================
@@ -217,18 +223,19 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
 ============================================================= */
 .sticker-peel{position:relative;overflow:hidden;will-change:transform}
 .sticker-peel::after{
-  content:'';position:absolute;top:0;left:0;width:100%;height:100%;
-  background:radial-gradient(circle at var(--px) var(--py),rgba(250,204,21,.55) 0%,rgba(250,204,21,.25) 25%,transparent 55%);
-  opacity:0;transition:opacity .4s var(--ease),transform .4s var(--ease);
-  transform:scale(.4);pointer-events:none;z-index:3;
+  content:'';position:absolute;top:0;right:0;width:48px;height:48px;
+  background:linear-gradient(135deg,#fff4c4 0%,#f5c451 48%,#b97714 100%);
+  clip-path:polygon(100% 0,100% 100%,0 0);filter:drop-shadow(-3px 4px 3px rgba(0,0,0,.24));
+  opacity:0;transform:translate(12px,-12px) rotate(10deg);transform-origin:top right;
+  transition:opacity .25s ease,transform .38s var(--ease);pointer-events:none;z-index:3;
 }
-.sticker-peel.peeling::after{opacity:1;transform:scale(1.8)}
-.sticker-peel:active{transform:scale(.97)}
-.sticker-peel:active::after{opacity:1;transform:scale(1.4)}
+.sticker-peel.peeling::after{opacity:1;transform:translate(0,0) rotate(0)}
+.sticker-peel:active{transform:scale(.985)}
 
 @media (prefers-reduced-motion: reduce){
   .sticker-peel::after{display:none}
   .sticker-peel:active{transform:none}
+  .knob{pointer-events:none;cursor:default}
 }
 :root[data-theme="light"] .nav{background:rgba(234,241,232,.94)}
 :root[data-theme="light"] .hero{background:radial-gradient(ellipse at 12% 8%,rgba(103,151,111,.28),transparent 42%),radial-gradient(ellipse at 86% 22%,rgba(233,188,72,.23),transparent 34%),radial-gradient(ellipse at 55% 100%,rgba(101,151,145,.15),transparent 48%),linear-gradient(130deg,#e3eee1 0%,#edf0df 52%,#f3ecd8 100%)}
@@ -410,14 +417,17 @@ section{position:relative}
 .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:920px){.problem-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.problem-grid{grid-template-columns:1fr}}
-.p-card{position:relative;padding:26px 24px 24px;border-radius:var(--radius-lg);background:linear-gradient(180deg,var(--surface),rgba(13,23,48,0.5));border:1px solid var(--border);overflow:hidden;transition:border-color .3s,transform .3s var(--ease),background .3s}
-.p-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue-bright),transparent);opacity:0;transition:opacity .3s}
-.p-card:hover{border-color:rgba(96,165,250,0.35);transform:translateY(-4px);background:linear-gradient(180deg,var(--surface-2),rgba(13,23,48,0.6))}
+.p-card{position:relative;padding:26px 24px 24px;border-radius:var(--radius-lg);background:linear-gradient(150deg,var(--surface),var(--surface-2));border:1px solid var(--border);box-shadow:0 12px 30px rgba(0,0,0,.12);overflow:hidden;transition:border-color .3s,transform .3s var(--ease),background .3s,box-shadow .3s}
+.p-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--yellow),var(--blue-bright),transparent);opacity:.28;transition:opacity .3s}
+.p-card:hover{border-color:rgba(245,196,81,.48);transform:translateY(-4px);background:linear-gradient(150deg,var(--surface-2),var(--surface));box-shadow:0 18px 38px rgba(0,0,0,.2)}
 .p-card:hover::before{opacity:1}
-.p-card .num{font-family:'Bricolage Grotesque',sans-serif;font-size:12px;font-weight:700;color:var(--blue-bright);letter-spacing:0.08em;display:block;margin-bottom:16px}
+.p-card .num{font-family:'Bricolage Grotesque',sans-serif;font-size:11px;font-weight:800;color:var(--yellow);letter-spacing:0.1em;display:inline-flex;align-items:center;margin-bottom:16px;padding:6px 9px;border:1px solid rgba(245,196,81,.28);border-radius:8px;background:var(--yellow-soft)}
 .p-card h3{font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-0.015em;margin-bottom:10px}
 .p-card p{font-size:14px;color:var(--muted);line-height:1.65}
-.p-card .tag{display:inline-block;margin-top:16px;font-size:11.5px;font-weight:600;color:var(--yellow);font-family:'Instrument Serif',serif;font-style:italic;font-size:14px;line-height:1.4}
+.p-card .tag{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:7px 10px;border:1px solid rgba(245,196,81,.22);border-radius:999px;background:var(--yellow-soft);font-size:12px;font-weight:700;color:var(--yellow);line-height:1.4}
+.p-card .tag::before{content:'';width:6px;height:6px;flex:none;border-radius:50%;background:var(--yellow);box-shadow:0 0 8px var(--yellow-glow)}
+.p-card .tag,.f-card .f-tag{transition:transform .24s var(--ease)}
+.p-card:hover .tag,.f-card:hover .f-tag{transform:translateX(3px)}
 
 /* ============================================================
    SOLUTION
@@ -687,15 +697,17 @@ section{position:relative}
 ============================================================ */
 .screenshot-grid{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
   margin-top:18px;
 }
-@media(max-width:820px){.screenshot-grid{grid-template-columns:1fr}}
-.shot{position:relative;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-2);background:#000;aspect-ratio:16/9}
-.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
-.shot:hover img{transform:scale(1.05)}
-.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:linear-gradient(transparent,rgba(5,10,24,.75));color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:11px;letter-spacing:.06em;line-height:1.4}
+@media(max-width:960px){.screenshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.screenshot-grid{grid-template-columns:1fr}}
+.shot{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(158,180,221,.3);background:linear-gradient(145deg,#172748,#070d1d);aspect-ratio:4/3;padding:9px;box-shadow:0 14px 34px rgba(0,0,0,.24);transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.shot:hover{transform:translateY(-4px);border-color:rgba(245,196,81,.62);box-shadow:0 22px 44px rgba(0,0,0,.32)}
+.shot img{width:100%;height:100%;object-fit:contain;display:block;border-radius:15px;background:#081329;transition:transform .5s var(--ease)}
+.shot:hover img{transform:scale(1.015)}
+.shot figcaption{position:absolute;left:18px;right:18px;bottom:18px;padding:10px 13px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(5,10,24,.78);backdrop-filter:blur(8px);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.4}
 .shot figcaption::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue-bright),transparent)}
 
 /* ============================================================
@@ -703,8 +715,8 @@ section{position:relative}
 ============================================================ */
 .features{background:var(--bg)}
 .feat-bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.f-card{position:relative;grid-column:span 4;padding:28px 26px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--border);overflow:hidden;transition:transform .35s var(--ease),border-color .35s,background .35s}
-.f-card:hover{transform:translateY(-4px);border-color:var(--border-2)}
+.f-card{position:relative;grid-column:span 4;padding:28px 26px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--border);box-shadow:0 12px 30px rgba(0,0,0,.11);overflow:hidden;transition:transform .35s var(--ease),border-color .35s,background .35s,box-shadow .35s}
+.f-card:hover{transform:translateY(-4px);border-color:rgba(245,196,81,.46);box-shadow:0 18px 38px rgba(0,0,0,.2)}
 .f-card .f-ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:20px;background:var(--surface-3);border:1px solid var(--border-2);color:var(--blue-bright);transition:transform .35s var(--ease),background .35s}
 .f-card:hover .f-ico{transform:scale(1.06) rotate(-4deg);background:var(--blue-soft)}
 .f-card .f-ico svg{width:21px;height:21px}
@@ -745,9 +757,9 @@ section{position:relative}
 .different{background:linear-gradient(180deg,var(--bg-2),var(--bg));border-top:1px solid var(--border)}
 .diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:900px){.diff-grid{grid-template-columns:1fr}}
-.diff-card{padding:28px 26px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--border);position:relative;overflow:hidden;transition:border-color .3s,transform .3s var(--ease)}
-.diff-card:hover{border-color:var(--border-2);transform:translateY(-3px)}
-.diff-card .d-num{font-family:'Bricolage Grotesque',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;color:var(--blue-bright);margin-bottom:14px;display:block}
+.diff-card{padding:28px 26px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--border);position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.11);transition:border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.diff-card:hover{border-color:rgba(245,196,81,.46);transform:translateY(-3px);box-shadow:0 18px 38px rgba(0,0,0,.2)}
+.diff-card .d-num{font-family:'Bricolage Grotesque',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.1em;color:var(--yellow);margin-bottom:14px;display:inline-flex;padding:6px 9px;border:1px solid rgba(245,196,81,.28);border-radius:8px;background:var(--yellow-soft)}
 .diff-card h3{font-size:19px;font-weight:700;letter-spacing:-0.015em;line-height:1.25;margin-bottom:10px}
 .diff-card p{font-size:14.5px;color:var(--muted);line-height:1.7}
 .diff-card .rule{display:inline-block;margin-top:16px;font-family:'Instrument Serif',serif;font-style:italic;font-size:15px;color:var(--yellow);line-height:1.4}
@@ -817,7 +829,8 @@ section{position:relative}
 .plans-status{display:flex;gap:12px;align-items:flex-start;max-width:900px;margin:0 auto 26px;padding:16px 18px;border:1px solid #d7b7a6;border-left:5px solid var(--plan-coral);border-radius:14px;background:#fff8f1;color:#49352f}
 .plans-status strong{display:block;margin-bottom:3px}
 .plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.plan-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid var(--plan-line);border-radius:20px;background:var(--plan-card);box-shadow:0 12px 30px #292b2a0b}
+.plan-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid var(--plan-line);border-radius:20px;background:var(--plan-card);box-shadow:0 12px 30px #292b2a0b;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.plan-card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(35,51,43,.16)}
 .plan-card.plus{border:2px solid var(--plan-green);box-shadow:0 16px 40px #1c765e18}
 .plan-card.max{border-color:#bdb0cb}
 .plan-card.lite{border-color:#d8c692}
@@ -1222,7 +1235,11 @@ section{position:relative}
     <button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteNavLinks"><span aria-hidden="true">☰</span></button>
   </div>
 </nav>
-<svg class="cord-svg" aria-hidden="true"><path class="cord-path" fill="none" stroke="var(--border-2)" stroke-width="2.5" stroke-linecap="round"></path></svg><span class="knob"></span>
+<svg class="cord-svg" aria-hidden="true">
+  <defs><linearGradient id="cord-metal" x1="0" x2="1"><stop stop-color="#805314"></stop><stop offset=".38" stop-color="#f8d778"></stop><stop offset=".68" stop-color="#bd7d15"></stop><stop offset="1" stop-color="#fff0b0"></stop></linearGradient></defs>
+  <path class="cord-shadow"></path><path class="cord-path"></path><path class="cord-highlight"></path>
+  <circle class="cord-anchor" r="4.5"></circle>
+</svg><span class="knob" aria-hidden="true"></span>
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
@@ -2771,75 +2788,116 @@ body,:root{transition:background-color .22s ease,color .22s ease}
   /* --- 1. Light switch pull cord (spring physics, hangs left side) --- */
   var themeBtn = document.getElementById('themeToggle');
   var cordPath = document.querySelector('.cord-path');
+  var cordShadow = document.querySelector('.cord-shadow');
+  var cordHighlight = document.querySelector('.cord-highlight');
+  var cordAnchor = document.querySelector('.cord-anchor');
   var knob = document.querySelector('.knob');
-  if (themeBtn && cordPath && knob && !REDUCED) {
+  if (themeBtn && cordPath && cordShadow && cordHighlight && cordAnchor && knob) {
     var r0 = themeBtn.getBoundingClientRect();
-    var anchorX = r0.left + r0.width / 2, anchorY = r0.top + r0.height / 2;
-    var len = window.innerHeight * 0.5;   // long cord, half screen height
-    var kx = anchorX, ky = anchorY + len;
+    var anchorX = getAnchorX();
+    var anchorY = r0.bottom;
+    var len = window.innerHeight * 0.5;
     var vx = 0, vy = 0;
     var spring = 0.16, damping = 0.84, gravity = 0.45;
     var isDragging = false;
+    var isAnimating = false;
+    var settleFrame = 0;
+    var kx = anchorX, ky = anchorY + len + gravity / spring;
 
+    function getAnchorX() { return Math.max(14, Math.min(42, window.innerWidth * 0.05)); }
     function getPos() { return themeBtn.getBoundingClientRect(); }
+    function updateAnchor() {
+      var r = getPos();
+      anchorX = getAnchorX();
+      anchorY = r.bottom;
+      len = window.innerHeight * 0.5;
+    }
     function setKnob(x, y) {
       kx = x; ky = y;
-      knob.style.left = x + 'px';
-      knob.style.top = y + 'px';
+      knob.style.left = (x - knob.offsetWidth / 2) + 'px';
+      knob.style.top = (y - knob.offsetHeight / 2) + 'px';
       drawCord(x, y);
     }
     function drawCord(kx, ky) {
       var dx = kx - anchorX;
       var dy = ky - anchorY;
-      var tension = Math.min(1, Math.abs(dy) / (len * 1.5));
+      var restY = anchorY + len + gravity / spring;
+      var tension = Math.min(1, Math.hypot(dx, ky - restY) / (len * 0.4));
       var cx = anchorX + dx * 0.35 - Math.sin(tension * Math.PI) * 14 * (1 - tension);
       var cy = anchorY + dy * (0.45 + tension * 0.55);
       var d = 'M ' + anchorX + ' ' + anchorY +
               ' Q ' + cx + ' ' + cy + ' ' + kx + ' ' + ky;
       cordPath.setAttribute('d', d);
-      cordPath.setAttribute('stroke', tension > 0.55 ? 'var(--yellow)' : '#60a5fa');
+      cordShadow.setAttribute('d', d);
+      cordHighlight.setAttribute('d', d);
+      cordAnchor.setAttribute('cx', anchorX);
+      cordAnchor.setAttribute('cy', anchorY);
+      cordPath.style.filter = tension > 0.25 ? 'drop-shadow(0 0 4px var(--yellow-glow))' : 'none';
     }
-    function loop() {
-      if (!isDragging) {
-        var ax = (anchorX - kx) * spring;
-        var ay = (anchorY - ky) * spring + gravity;
-        vx = (vx + ax) * damping;
-        vy = (vy + ay) * damping;
-        kx += vx; ky += vy;
-        if (Math.abs(vx) < 0.02 && Math.abs(vy) < 0.02) {
-          vx = 0; vy = 0;
-          if (Math.abs(kx - anchorX) < 1 && Math.abs(ky - (anchorY + len)) < 1) {
-            kx = anchorX; ky = anchorY + len;
-          }
-        }
-        setKnob(kx, ky);
+    function settleCord() {
+      settleFrame = 0;
+      if (isDragging) { isAnimating = false; return; }
+      var targetY = anchorY + len + gravity / spring;
+      var ax = (anchorX - kx) * spring;
+      var ay = (targetY - ky) * spring;
+      vx = (vx + ax) * damping;
+      vy = (vy + ay) * damping;
+      kx += vx;
+      ky += vy;
+      if (Math.abs(vx) < 0.02 && Math.abs(vy) < 0.02 &&
+          Math.abs(kx - anchorX) < 1 && Math.abs(ky - targetY) < 1) {
+        vx = 0;
+        vy = 0;
+        setKnob(anchorX, targetY);
+        isAnimating = false;
+        return;
       }
-      requestAnimationFrame(loop);
+      setKnob(kx, ky);
+      settleFrame = requestAnimationFrame(settleCord);
     }
-    loop();
-    setKnob(anchorX, anchorY + len);
+    function startSettle() {
+      if (REDUCED || isAnimating) return;
+      isAnimating = true;
+      settleFrame = requestAnimationFrame(settleCord);
+    }
+    function stopSettle() {
+      if (settleFrame) cancelAnimationFrame(settleFrame);
+      settleFrame = 0;
+      isAnimating = false;
+    }
+    setKnob(anchorX, ky);
 
-    themeBtn.addEventListener('mousedown', onStart);
-    themeBtn.addEventListener('touchstart', onStart, { passive: false });
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('touchmove', onMove, { passive: false });
-    window.addEventListener('mouseup', onEnd);
-    window.addEventListener('touchend', onEnd);
+    if (!REDUCED) {
+      knob.addEventListener('mousedown', onStart);
+      knob.addEventListener('touchstart', onStart, { passive: false });
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('mouseup', onEnd);
+      window.addEventListener('touchend', onEnd);
+      window.addEventListener('touchcancel', onEnd);
+    }
+    window.addEventListener('resize', function () {
+      updateAnchor();
+      if (!isDragging) {
+        stopSettle();
+        vx = 0;
+        vy = 0;
+        setKnob(anchorX, anchorY + len + gravity / spring);
+      }
+    });
 
     function onStart(e) {
+      if (e.cancelable) e.preventDefault();
       isDragging = true;
-      var r = getPos();
-      anchorX = r.left + r.width / 2;
-      anchorY = r.top + r.height / 2;
+      stopSettle();
+      updateAnchor();
       var pt = pointerPt(e);
-      kx = pt.x; ky = pt.y;
-      knob.style.left = kx + 'px';
-      knob.style.top = ky + 'px';
-      drawCord(kx, ky);
+      setKnob(pt.x, pt.y);
       hapticLight();
     }
     function onMove(e) {
       if (!isDragging) return;
+      if (e.cancelable) e.preventDefault();
       var pt = pointerPt(e);
       vx += (pt.x - kx) * 0.55;
       vy += (pt.y - ky) * 0.55;
@@ -2850,17 +2908,17 @@ body,:root{transition:background-color .22s ease,color .22s ease}
     function onEnd(e) {
       if (!isDragging) return;
       isDragging = false;
-      var r = getPos();
-      anchorX = r.left + r.width / 2;
-      anchorY = r.top + r.height / 2;
+      updateAnchor();
       vy -= 5;
       var pt = pointerPt(e);
       if (Math.abs(pt.x - kx) < 15 && Math.abs(pt.y - ky) < 15) {
         toggleTheme();
       }
+      startSettle();
     }
     function pointerPt(e) {
-      if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      var touch = e.touches && e.touches[0] || e.changedTouches && e.changedTouches[0];
+      if (touch) return { x: touch.clientX, y: touch.clientY };
       return { x: e.clientX, y: e.clientY };
     }
     function toggleTheme() {
@@ -2879,16 +2937,12 @@ body,:root{transition:background-color .22s ease,color .22s ease}
   }
 
   /* --- 6. Sticker peel --- */
-  document.querySelectorAll('.sticker-peel').forEach(function (el) {
-    el.addEventListener('click', function (e) {
+  document.querySelectorAll('.sticker-peel, .problem-grid .p-card, .feat-bento .f-card, .screenshot-grid .shot, .plans-grid .plan-card').forEach(function (el) {
+    el.classList.add('sticker-peel');
+    el.addEventListener('click', function () {
       hapticLight();
-      var rect = el.getBoundingClientRect();
-      var x = e.clientX - rect.left;
-      var y = e.clientY - rect.top;
-      el.style.setProperty('--px', x + 'px');
-      el.style.setProperty('--py', y + 'px');
       el.classList.add('peeling');
-      setTimeout(function () { el.classList.remove('peeling'); }, 350);
+      setTimeout(function () { el.classList.remove('peeling'); }, 750);
     });
   });
 })();
