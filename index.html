@@ -236,6 +236,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
   .sticker-peel::after{display:none}
   .sticker-peel:active{transform:none}
   .knob{pointer-events:none;cursor:default}
+  .shot,.shot img,.shot-lightbox-image,.plan-card,.card-viz .viz-bar,.p-card .tag,.f-card .f-tag{transition:none!important}
 }
 :root[data-theme="light"] .nav{background:rgba(234,241,232,.94)}
 :root[data-theme="light"] .hero{background:radial-gradient(ellipse at 12% 8%,rgba(103,151,111,.28),transparent 42%),radial-gradient(ellipse at 86% 22%,rgba(233,188,72,.23),transparent 34%),radial-gradient(ellipse at 55% 100%,rgba(101,151,145,.15),transparent 48%),linear-gradient(130deg,#e3eee1 0%,#edf0df 52%,#f3ecd8 100%)}
@@ -703,12 +704,28 @@ section{position:relative}
 }
 @media(max-width:960px){.screenshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.screenshot-grid{grid-template-columns:1fr}}
-.shot{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(158,180,221,.3);background:linear-gradient(145deg,#172748,#070d1d);aspect-ratio:4/3;padding:9px;box-shadow:0 14px 34px rgba(0,0,0,.24);transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.shot{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(158,180,221,.3);background:linear-gradient(145deg,#172748,#070d1d);aspect-ratio:4/3;padding:9px;box-shadow:0 14px 34px rgba(0,0,0,.24);transition:transform .35s var(--ease),border-color .3s,box-shadow .35s;cursor:zoom-in}
 .shot:hover{transform:translateY(-4px);border-color:rgba(245,196,81,.62);box-shadow:0 22px 44px rgba(0,0,0,.32)}
 .shot img{width:100%;height:100%;object-fit:contain;display:block;border-radius:15px;background:#081329;transition:transform .5s var(--ease)}
 .shot:hover img{transform:scale(1.015)}
+.shot:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
 .shot figcaption{position:absolute;left:18px;right:18px;bottom:18px;padding:10px 13px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(5,10,24,.78);backdrop-filter:blur(8px);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.4}
 .shot figcaption::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue-bright),transparent)}
+.shot-lightbox{width:min(1100px,96vw);height:min(92vh,900px);max-width:none;max-height:none;padding:0;border:1px solid rgba(158,180,221,.3);border-radius:22px;background:#081329;color:#f7f8fc;box-shadow:0 28px 90px rgba(0,0,0,.72);overflow:hidden}
+.shot-lightbox::backdrop{background:rgba(2,7,18,.84);backdrop-filter:blur(8px)}
+.shot-lightbox-shell{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+.shot-lightbox-toolbar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(158,180,221,.2);background:linear-gradient(110deg,#142748,#09152a)}
+.shot-lightbox-title{flex:1;min-width:0;margin:0;font-size:14px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot-lightbox-controls{display:flex;align-items:center;gap:7px}
+.shot-lightbox button{display:inline-grid;place-items:center;min-width:38px;height:36px;padding:0 10px;border:1px solid rgba(158,180,221,.25);border-radius:10px;background:rgba(255,255,255,.06);color:inherit;font:700 13px Inter,sans-serif;cursor:pointer}
+.shot-lightbox button:hover{border-color:rgba(245,196,81,.7);background:rgba(245,196,81,.12)}
+.shot-lightbox .shot-zoom-reset{min-width:58px}
+.shot-lightbox .shot-close{margin-left:5px;font-size:18px}
+.shot-lightbox-viewport{overflow:auto;overscroll-behavior:contain;display:flex;align-items:flex-start;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 0%,rgba(39,70,119,.24),transparent 65%)}
+.shot-lightbox-image{display:block;width:var(--shot-zoom-width,100%);height:auto;max-width:none;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.3);transition:width .18s ease}
+.shot-lightbox-image.is-zoomed{cursor:zoom-out}
+.shot-lightbox-image:not(.is-zoomed){cursor:zoom-in}
+@media(max-width:600px){.shot-lightbox{width:100vw;height:100dvh;border:0;border-radius:0}.shot-lightbox-toolbar{gap:6px;padding:10px}.shot-lightbox-title{font-size:12px}.shot-lightbox-controls{gap:4px}.shot-lightbox button{min-width:34px;height:34px;padding:0 7px}.shot-lightbox-viewport{padding:10px}}
 
 /* ============================================================
    FEATURES — Bento
@@ -724,6 +741,18 @@ section{position:relative}
 .f-card p{font-size:14px;color:var(--muted);line-height:1.65}
 .f-card .f-tag{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:11px;font-weight:600;color:var(--yellow);padding:4px 10px;border-radius:999px;background:var(--yellow-soft);border:1px solid rgba(250,204,21,0.24)}
 .f-card .f-tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--yellow)}
+.card-viz{display:flex;align-items:center;min-height:54px;margin:18px 0 12px;padding:8px 12px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(105deg,var(--surface-2),var(--surface));color:var(--blue-bright);overflow:hidden}
+.card-viz svg{display:block;flex:1;width:100%;height:38px;overflow:visible}
+.card-viz .viz-line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.72}
+.card-viz .viz-fill{fill:var(--yellow);opacity:.88}
+.card-viz .viz-blue{fill:var(--blue-bright);opacity:.88}
+.card-viz .viz-green{fill:#35d39a;opacity:.82}
+.card-viz .viz-soft{fill:var(--blue-bright);opacity:.18}
+.card-viz .viz-dot{fill:var(--yellow);stroke:var(--surface);stroke-width:2}
+.card-viz .viz-bar{transform-box:fill-box;transform-origin:bottom;transition:transform .28s var(--ease)}
+.p-card:hover .card-viz .viz-bar,.f-card:hover .card-viz .viz-bar{transform:scaleY(1.1)}
+.f-card .card-viz{margin-top:16px}
+.card-viz + .f-tag{margin-top:0}
 .f-card.yellow .f-ico{color:var(--yellow)}
 .f-card.yellow:hover .f-ico{background:var(--yellow-soft)}
 .f-card.yellow .f-tag{color:var(--blue-bright);background:var(--blue-soft);border-color:rgba(96,165,250,0.24)}
@@ -1532,7 +1561,7 @@ section{position:relative}
     <div class="sec-head reveal">
       <span class="sec-eyebrow">Inside the app · 02.75</span>
       <h2>PesaPlanner, screen by <span class="accent">screen.</span></h2>
-      <p>Leo home, insights, HELB import, meal planner, shop, report, savings, and campus chat — real screens from PesaPlanner.</p>
+      <p>Leo home, insights, HELB import, meal planner, shop, report, savings, and campus chat — real screens from PesaPlanner. Select any screen to open it full-size; zoom in to read the details.</p>
     </div>
     <div class="screenshot-grid reveal">
       <figure class="shot"><img src="pesa-leo-home.png" alt="Leo home screen"><figcaption>Leo home</figcaption></figure>
@@ -2944,6 +2973,162 @@ body,:root{transition:background-color .22s ease,color .22s ease}
       el.classList.add('peeling');
       setTimeout(function () { el.classList.remove('peeling'); }, 750);
     });
+  });
+})();
+</script>
+<script>
+(function () {
+  var problemVisuals = ['trail', 'balance', 'income', 'small-spend', 'split', 'debt', 'calendar', 'people', 'ledger'];
+  var featureVisuals = ['trail', 'balance', 'dashboard', 'budget', 'pattern', 'income', 'calendar', 'debt', 'goals', 'balance', 'search', 'meal', 'pantry', 'semester', 'profiles', 'buddy', 'offline', 'reminder', 'stock', 'review', 'export', 'runway'];
+  var drawings = {
+    trail: '<path class="viz-line" d="M12 5h20v28H12z M18 11h9 M18 16h9 M18 21h5"/><path class="viz-line" stroke-dasharray="2 4" d="M38 20h13l5-8h14l5 8h12"/><circle class="viz-dot" cx="92" cy="20" r="5"/>',
+    balance: '<rect class="viz-soft" x="6" y="12" width="108" height="14" rx="7"/><path class="viz-blue" d="M13 12h33v14H13z"/><path class="viz-green" d="M46 12h28v14H46z"/><path class="viz-fill" d="M74 12h27v14H74z"/><path class="viz-line" d="M96 8v22"/>',
+    income: '<path class="viz-line" d="M8 32h104"/><rect class="viz-blue viz-bar" x="14" y="20" width="13" height="12" rx="3"/><rect class="viz-fill viz-bar" x="39" y="8" width="13" height="24" rx="3"/><rect class="viz-blue viz-bar" x="64" y="24" width="13" height="8" rx="3"/><rect class="viz-green viz-bar" x="89" y="14" width="13" height="18" rx="3"/>',
+    'small-spend': '<path class="viz-line" d="M8 32h104"/><rect class="viz-fill viz-bar" x="14" y="25" width="11" height="7" rx="2"/><rect class="viz-fill viz-bar" x="32" y="21" width="11" height="11" rx="2"/><rect class="viz-fill viz-bar" x="50" y="17" width="11" height="15" rx="2"/><rect class="viz-fill viz-bar" x="68" y="12" width="11" height="20" rx="2"/><rect class="viz-blue viz-bar" x="86" y="6" width="16" height="26" rx="3"/>',
+    split: '<rect class="viz-soft" x="8" y="8" width="42" height="24" rx="6"/><rect class="viz-soft" x="70" y="8" width="42" height="24" rx="6"/><path class="viz-line" d="M59 8v24 M50 20h20"/><path class="viz-line" d="m64 15 6 5-6 5"/>',
+    debt: '<path class="viz-line" d="M10 19h96 M24 19l9-8 M24 19l9 8 M96 19l-9-8 M96 19l-9 8"/><circle class="viz-blue" cx="22" cy="19" r="8"/><circle class="viz-fill" cx="96" cy="19" r="8"/>',
+    calendar: '<rect class="viz-soft" x="12" y="7" width="96" height="26" rx="5"/><path class="viz-line" d="M12 15h96 M31 4v7 M89 4v7"/><circle class="viz-dot" cx="34" cy="23" r="3"/><circle class="viz-blue" cx="58" cy="23" r="3"/><circle class="viz-dot" cx="82" cy="23" r="3"/>',
+    people: '<circle class="viz-blue" cx="35" cy="14" r="7"/><circle class="viz-fill" cx="60" cy="14" r="7"/><circle class="viz-green" cx="85" cy="14" r="7"/><path class="viz-line" d="M22 32c1-8 7-11 13-11s12 3 13 11 M47 32c1-8 7-11 13-11s12 3 13 11 M72 32c1-8 7-11 13-11s12 3 13 11"/>',
+    ledger: '<path class="viz-line" d="M17 5h38v28H17z M24 12h24 M24 18h19 M24 24h15"/><path class="viz-line" d="m70 21 7 7 16-17"/><circle class="viz-soft" cx="82" cy="19" r="15"/>',
+    dashboard: '<rect class="viz-soft" x="8" y="6" width="44" height="12" rx="3"/><rect class="viz-blue" x="8" y="21" width="44" height="12" rx="3"/><rect class="viz-fill" x="59" y="6" width="52" height="12" rx="3"/><rect class="viz-soft" x="59" y="21" width="52" height="12" rx="3"/>',
+    budget: '<rect class="viz-blue" x="10" y="8" width="34" height="7" rx="3"/><rect class="viz-soft" x="46" y="8" width="64" height="7" rx="3"/><rect class="viz-green" x="10" y="21" width="53" height="7" rx="3"/><rect class="viz-soft" x="65" y="21" width="45" height="7" rx="3"/>',
+    pattern: '<path class="viz-soft" d="M10 29h100v4H10z"/><path class="viz-line" d="m12 26 19-9 18 5 20-13 18 9 23-11"/><circle class="viz-dot" cx="107" cy="7" r="4"/>',
+    goals: '<circle class="viz-soft" cx="60" cy="19" r="16"/><circle class="viz-line" cx="60" cy="19" r="11"/><circle class="viz-line" cx="60" cy="19" r="6"/><circle class="viz-dot" cx="69" cy="11" r="4"/>',
+    search: '<path class="viz-line" d="M12 10h45 M12 18h38 M12 26h31"/><circle class="viz-line" cx="83" cy="16" r="10"/><path class="viz-line" d="m90 23 10 10"/>',
+    meal: '<path class="viz-soft" d="M18 18h84c-3 12-15 17-42 17S21 30 18 18z"/><path class="viz-line" d="M14 18h92 M30 12c4-7 11 2 15-5 M53 12c4-7 11 2 15-5 M77 12c4-7 11 2 15-5"/>',
+    pantry: '<path class="viz-line" d="M19 11h22v22H19z M17 11h26V7H17z M52 14h22v19H52z M50 14h26V9H50z M84 9h20v24H84z M82 9h24V5H82z"/><path class="viz-fill" d="M20 24h20v8H20z M53 25h20v7H53z M85 20h18v12H85z"/>',
+    semester: '<path class="viz-line" d="M12 19h96"/><circle class="viz-blue" cx="20" cy="19" r="6"/><circle class="viz-dot" cx="48" cy="19" r="6"/><circle class="viz-blue" cx="77" cy="19" r="6"/><circle class="viz-green" cx="104" cy="19" r="6"/><path class="viz-line" d="M20 8v5 M48 26v6 M77 8v5 M104 26v6"/>',
+    profiles: '<rect class="viz-soft" x="9" y="7" width="24" height="25" rx="5"/><rect class="viz-soft" x="39" y="7" width="24" height="25" rx="5"/><rect class="viz-soft" x="69" y="7" width="24" height="25" rx="5"/><circle class="viz-dot" cx="103" cy="19" r="10"/>',
+    buddy: '<path class="viz-soft" d="M18 7h72a9 9 0 0 1 9 9v8a9 9 0 0 1-9 9H43L28 39v-6a9 9 0 0 1-10-9v-8a9 9 0 0 1 9-9z"/><circle class="viz-dot" cx="42" cy="20" r="3"/><circle class="viz-dot" cx="59" cy="20" r="3"/><circle class="viz-dot" cx="76" cy="20" r="3"/>',
+    offline: '<path class="viz-line" d="M19 15a27 27 0 0 1 39-2 M27 23a16 16 0 0 1 20-2 M36 31a5 5 0 0 1 5-1 M22 8l37 27"/><circle class="viz-green" cx="87" cy="19" r="12"/><path class="viz-line" d="m81 19 4 4 8-9"/>',
+    reminder: '<rect class="viz-soft" x="17" y="8" width="42" height="25" rx="5"/><path class="viz-line" d="M17 15h42 M27 5v6 M49 5v6"/><circle class="viz-dot" cx="40" cy="23" r="4"/><path class="viz-line" d="M75 26c7 0 7-5 7-10a8 8 0 0 1 16 0c0 5 0 10 7 10z M87 31a4 4 0 0 0 7 0"/>',
+    stock: '<path class="viz-line" d="m14 14 18-8 18 8v19H14z M32 6v27 M14 14l18 8 18-8 M62 14l18-8 18 8v19H62z M80 6v27 M62 14l18 8 18-8"/><path class="viz-fill" d="M20 27h6v6h-6z M68 27h6v6h-6z"/>',
+    review: '<rect class="viz-soft" x="13" y="6" width="55" height="28" rx="5"/><path class="viz-line" d="M22 14h31 M22 21h22 M22 28h13"/><circle class="viz-line" cx="83" cy="18" r="9"/><path class="viz-line" d="m90 25 10 9 M79 18l3 3 6-7"/>',
+    export: '<path class="viz-line" d="M19 5h43v29H19z M27 12h27 M27 19h20 M27 26h14 M79 25V8 M71 16l8-8 8 8 M70 28h19"/>',
+    runway: '<path class="viz-line" d="M11 31h99 M18 27h18v-5h18v-5h18v-5h18V7h11"/><circle class="viz-dot" cx="101" cy="7" r="4"/>'
+  };
+  function addCardViz(card, kind) {
+    var hook = card.querySelector('.tag, .f-tag');
+    if (!hook || card.querySelector('.card-viz')) return;
+    var figure = document.createElement('figure');
+    figure.className = 'card-viz';
+    figure.setAttribute('aria-hidden', 'true');
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 120 38');
+    svg.setAttribute('focusable', 'false');
+    svg.innerHTML = drawings[kind] || drawings.dashboard;
+    figure.appendChild(svg);
+    hook.parentNode.insertBefore(figure, hook);
+    figure.title = hook.textContent.trim();
+  }
+  document.querySelectorAll('.problem-grid .p-card').forEach(function (card, index) {
+    addCardViz(card, problemVisuals[index] || 'dashboard');
+  });
+  document.querySelectorAll('.feat-bento .f-card').forEach(function (card, index) {
+    addCardViz(card, featureVisuals[index] || 'dashboard');
+  });
+
+  var figures = Array.from(document.querySelectorAll('.screenshot-grid .shot'));
+  if (!figures.length || !document.createElement('dialog').showModal) return;
+  var dialog = document.createElement('dialog');
+  dialog.className = 'shot-lightbox';
+  dialog.setAttribute('aria-labelledby', 'shot-lightbox-title');
+  dialog.innerHTML = '<div class="shot-lightbox-shell"><div class="shot-lightbox-toolbar"><h2 class="shot-lightbox-title" id="shot-lightbox-title"></h2><div class="shot-lightbox-controls"><button type="button" class="shot-zoom-out" aria-label="Zoom out">−</button><button type="button" class="shot-zoom-reset" aria-label="Reset zoom">Fit</button><button type="button" class="shot-zoom-in" aria-label="Zoom in">+</button><button type="button" class="shot-close" aria-label="Close screenshot">&times;</button></div></div><div class="shot-lightbox-viewport"><img class="shot-lightbox-image" alt=""></div></div>';
+  document.body.appendChild(dialog);
+  var image = dialog.querySelector('.shot-lightbox-image');
+  var viewport = dialog.querySelector('.shot-lightbox-viewport');
+  var title = dialog.querySelector('.shot-lightbox-title');
+  var zoomOut = dialog.querySelector('.shot-zoom-out');
+  var zoomReset = dialog.querySelector('.shot-zoom-reset');
+  var zoomIn = dialog.querySelector('.shot-zoom-in');
+  var closeButton = dialog.querySelector('.shot-close');
+  var zoom = 100;
+  var activeIndex = 0;
+  var opener = null;
+  function fitWidth() {
+    var naturalWidth = image.naturalWidth || 1200;
+    var naturalHeight = image.naturalHeight || 800;
+    var widthFit = Math.max(1, viewport.clientWidth - 36);
+    var heightFit = Math.max(1, (viewport.clientHeight - 36) * naturalWidth / naturalHeight);
+    return Math.min(naturalWidth, widthFit, heightFit);
+  }
+  function renderZoom(keepPosition) {
+    var previousLeft = viewport.scrollLeft;
+    var previousTop = viewport.scrollTop;
+    var width = fitWidth() * zoom / 100;
+    image.style.setProperty('--shot-zoom-width', Math.round(width) + 'px');
+    image.classList.toggle('is-zoomed', zoom > 100);
+    zoomReset.textContent = zoom + '%';
+    zoomReset.setAttribute('aria-label', 'Reset zoom, currently ' + zoom + ' percent');
+    if (!keepPosition) {
+      viewport.scrollLeft = 0;
+      viewport.scrollTop = 0;
+    } else {
+      viewport.scrollLeft = previousLeft;
+      viewport.scrollTop = previousTop;
+    }
+  }
+  function showFigure(index) {
+    activeIndex = (index + figures.length) % figures.length;
+    var figure = figures[activeIndex];
+    var thumbnail = figure.querySelector('img');
+    opener = figure;
+    title.textContent = figure.querySelector('figcaption')?.textContent.trim() || thumbnail.alt;
+    zoom = 100;
+    image.onload = function () { renderZoom(false); };
+    if (!dialog.open) dialog.showModal();
+    image.alt = thumbnail.alt;
+    image.src = thumbnail.currentSrc || thumbnail.src;
+    if (image.complete) renderZoom(false);
+  }
+  figures.forEach(function (figure, index) {
+    var thumbnail = figure.querySelector('img');
+    var label = figure.querySelector('figcaption')?.textContent.trim() || thumbnail.alt || 'App screenshot';
+    figure.tabIndex = 0;
+    figure.setAttribute('role', 'button');
+    figure.setAttribute('aria-haspopup', 'dialog');
+    figure.setAttribute('aria-label', 'Open screenshot: ' + label);
+    figure.addEventListener('click', function () { showFigure(index); });
+    figure.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        showFigure(index);
+      }
+    });
+  });
+  zoomIn.addEventListener('click', function () { zoom = Math.min(300, zoom + 25); renderZoom(true); });
+  zoomOut.addEventListener('click', function () { zoom = Math.max(100, zoom - 25); renderZoom(true); });
+  zoomReset.addEventListener('click', function () { zoom = 100; renderZoom(false); });
+  closeButton.addEventListener('click', function () { dialog.close(); });
+  image.addEventListener('click', function () {
+    zoom = zoom === 100 ? 200 : 100;
+    renderZoom(false);
+  });
+  viewport.addEventListener('wheel', function (event) {
+    if (!event.ctrlKey) return;
+    event.preventDefault();
+    zoom = Math.max(100, Math.min(300, zoom + (event.deltaY < 0 ? 25 : -25)));
+    renderZoom(true);
+  }, { passive: false });
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', function () {
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+  });
+  dialog.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
+      return;
+    }
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showFigure(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (dialog.open) renderZoom(true);
   });
 })();
 </script>
