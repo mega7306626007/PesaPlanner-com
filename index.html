@@ -45,6 +45,9 @@
 <script>
 (function(){var theme='dark';try{theme=localStorage.getItem('pesaplanner-theme')||'dark'}catch(_){}document.documentElement.dataset.theme=theme==='light'?'light':'dark';})();
 </script>
+<script>
+(function(){var step=new URLSearchParams(location.search).get('journey');if(/^[1-5]$/.test(step||''))document.documentElement.dataset.journeyRoute=step;})();
+</script>
 <title>Your Money Has Plans. Do You? | PesaPlanner</title>
 <meta name="description" content="Plan Kenyan everyday money offline. Organise M-Pesa, sales, salary, bills, budgets and goals for home, work, campus and biashara." />
 <link rel="canonical" href="https://pesaplanner.co.ke/" />
@@ -418,6 +421,165 @@ section{position:relative}
 .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:920px){.problem-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.problem-grid{grid-template-columns:1fr}}
+html[data-journey-route] body > :not(.nav):not(.cord-svg):not(.knob):not(.journey-chapter):not(.journey-shatter-overlay):not(#pp-cookie-banner):not(script){display:none!important}
+html[data-journey-route="1"] body > .journey-chapter:not(#problem),
+html[data-journey-route="2"] body > .journey-chapter:not(#journey-day),
+html[data-journey-route="3"] body > .journey-chapter:not(#journey-why),
+html[data-journey-route="4"] body > .journey-chapter:not(#journey-what),
+html[data-journey-route="5"] body > .journey-chapter:not(#solution){display:none!important}
+.journey-chapter{scroll-margin-top:88px}
+.journey-start-cta{display:inline-flex;align-items:center;gap:10px;margin:17px 0 4px;padding:10px 14px;border:1px solid var(--border-2);border-radius:999px;background:rgba(255,255,255,.035);color:var(--text);font-size:13px;font-weight:750;text-decoration:none;transition:transform .25s var(--ease),border-color .25s,background .25s}
+.journey-start-cta:hover{transform:translateY(-2px);border-color:rgba(245,196,81,.62);background:var(--yellow-soft)}
+.journey-start-pulse{width:9px;height:9px;flex:none;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 0 var(--yellow-glow);animation:journey-start-pulse 1.8s ease-out infinite}
+@keyframes journey-start-pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.journey-step-label{display:flex;align-items:center;gap:10px;margin:0 0 22px;color:var(--yellow);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.journey-step-label::before{content:'';width:30px;height:2px;border-radius:4px;background:var(--yellow)}
+.journey-guide-card{display:flex;align-items:center;gap:14px;max-width:660px;margin:0 0 42px;padding:12px 18px 12px 10px;border:1px solid var(--border-2);border-radius:18px;background:linear-gradient(110deg,var(--surface),var(--surface-2));box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.journey-guide-card img{flex:none;width:72px;height:78px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 5px 8px rgba(0,0,0,.18))}
+.journey-guide-name{display:block;margin-bottom:4px;color:var(--yellow);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.journey-guide-card p{margin:0;color:var(--text);font-size:14px;line-height:1.55}
+.journey-chapter.journey-in-view .journey-guide-card img{animation:journey-guide-bob 3.8s ease-in-out infinite}
+@keyframes journey-guide-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.journey-track{position:relative;margin:0 0 34px}
+.journey-trail{position:absolute;z-index:0;top:0;bottom:0;left:50%;width:100px;height:100%;overflow:visible;transform:translateX(-50%);pointer-events:none}
+.journey-trail-track,.journey-trail-progress{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.journey-trail-track{stroke:var(--border-2);stroke-width:2}
+.journey-trail-progress{stroke:var(--yellow);stroke-width:3;filter:drop-shadow(0 0 6px var(--yellow-glow))}
+.journey-trail-halo{fill:var(--yellow-soft);stroke:var(--yellow);stroke-width:1.5}
+.journey-trail-orb{fill:var(--yellow);stroke:var(--bg);stroke-width:3;filter:drop-shadow(0 0 8px var(--yellow-glow))}
+.journey-problems{position:relative;z-index:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 100px}
+.journey-problems .p-card:nth-child(odd){grid-column:1}
+.journey-problems .p-card:nth-child(even){grid-column:2}
+.journey-hook{position:relative;max-width:900px;margin:12px auto 0;padding:clamp(24px,5vw,48px);overflow:hidden;border:1px solid rgba(245,196,81,.32);border-radius:var(--radius-xl);background:radial-gradient(80% 130% at 100% 0%,var(--yellow-soft),transparent 72%),linear-gradient(140deg,var(--surface),var(--surface-2));box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.journey-hook::after{content:'?';position:absolute;right:26px;top:-35px;color:var(--yellow);font-family:'Instrument Serif',serif;font-size:180px;line-height:1;opacity:.07;pointer-events:none}
+.journey-hook-kicker{display:block;margin-bottom:12px;color:var(--yellow);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.journey-hook h3{position:relative;z-index:1;max-width:24ch;margin:0 0 12px;font-size:clamp(25px,4vw,40px);line-height:1.13}
+.journey-hook p{position:relative;z-index:1;max-width:64ch;margin:0 0 22px;color:var(--muted);font-size:15px;line-height:1.65}
+.journey-chapter-heading{max-width:780px;margin:0 0 38px}
+.journey-chapter-heading h2{margin:0 0 16px;font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:-.04em}
+.journey-chapter-heading p{max-width:65ch;margin:0;color:var(--muted);font-size:clamp(15px,1.5vw,18px);line-height:1.7}
+.journey-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.journey-scene{min-width:0;padding:18px;border:1px solid var(--border);border-radius:var(--radius-lg);background:linear-gradient(145deg,var(--surface),var(--surface-2));transition:transform .28s var(--ease),border-color .28s}
+.journey-scene:hover{transform:translateY(-4px);border-color:rgba(245,196,81,.4)}
+.journey-loan-timeline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:980px;margin:6px auto 38px;padding:8px 0}
+.journey-loan-timeline::before{content:'';position:absolute;top:31px;left:16.66%;right:16.66%;height:2px;background:linear-gradient(90deg,var(--yellow),var(--blue-bright));opacity:.5}
+.journey-timeline-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:var(--text);font-size:13px;font-weight:700;line-height:1.35}
+.journey-timeline-dot{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--border-2);border-radius:50%;background:var(--surface);color:var(--yellow);box-shadow:0 0 0 6px var(--bg-2);font-size:11px;font-weight:850}
+.journey-travelling-coin{position:absolute;z-index:2;top:17px;left:16.66%;display:grid;place-items:center;width:28px;height:28px;border:2px solid #fff0ae;border-radius:50%;background:linear-gradient(145deg,#ffe28a,#db9a25);box-shadow:0 2px 8px rgba(0,0,0,.24),0 0 20px var(--yellow-glow);color:#4d3510;font-size:12px;font-weight:900;transform:translateX(-50%)}
+.journey-chapter.journey-in-view .journey-travelling-coin{animation:journey-coin-travel 3.5s ease-in-out infinite alternate}
+@keyframes journey-coin-travel{from{left:16.66%;transform:translateX(-50%) rotate(0deg)}to{left:83.33%;transform:translateX(-50%) rotate(360deg)}}
+.journey-scene-art{display:grid;place-items:center;height:130px;margin-bottom:17px;overflow:hidden;border-radius:14px;background:radial-gradient(80% 110% at 50% 100%,var(--blue-soft),transparent),var(--bg-2);color:var(--blue-bright)}
+.journey-scene-art svg{width:88px;height:88px;overflow:visible}
+.journey-scene-art .accent-stroke{stroke:var(--yellow)}
+.journey-scene-art .soft-fill{fill:var(--blue-soft)}
+.journey-chapter.journey-in-view .journey-scene:nth-child(1) .journey-scene-art svg{animation:journey-scene-pop .65s var(--ease) both}
+.journey-chapter.journey-in-view .journey-scene:nth-child(2) .journey-scene-art svg{animation:journey-scene-pop .65s var(--ease) .12s both}
+.journey-chapter.journey-in-view .journey-scene:nth-child(3) .journey-scene-art svg{animation:journey-scene-pop .65s var(--ease) .24s both}
+@keyframes journey-scene-pop{from{opacity:.35;transform:translateY(12px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
+.journey-money-map{position:relative;width:min(100%,920px);height:250px;margin:14px auto 38px}
+.journey-money-map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.journey-money-map>svg path{fill:none;stroke:var(--border-2);stroke-width:2.5;stroke-dasharray:1000;stroke-dashoffset:0}
+.journey-chapter.journey-in-view .journey-money-map>svg path{animation:journey-map-draw 1.2s ease-out forwards}
+.journey-chapter.journey-in-view .journey-money-map>svg path:nth-child(2){animation-delay:.12s}
+.journey-chapter.journey-in-view .journey-money-map>svg path:nth-child(3){animation-delay:.24s}
+.journey-chapter.journey-in-view .journey-money-map>svg path:nth-child(4){animation-delay:.36s}
+@keyframes journey-map-draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.journey-map-chip,.journey-ledger-core{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;min-width:108px;padding:10px 15px;border:1px solid var(--border-2);border-radius:999px;background:var(--surface);color:var(--text);box-shadow:0 8px 22px rgba(0,0,0,.16);font-size:12px;font-weight:800;text-align:center}
+.journey-map-chip{transform:translate(-50%,-50%);opacity:1}
+.journey-chapter.journey-in-view .journey-map-chip{animation:journey-map-chip-in .55s var(--ease) forwards}
+.journey-chapter.journey-in-view .map-mpesa{animation-delay:.08s}
+.journey-chapter.journey-in-view .map-cash{animation-delay:.2s}
+.journey-chapter.journey-in-view .map-shop{animation-delay:.32s}
+.journey-chapter.journey-in-view .map-bills{animation-delay:.44s}
+@keyframes journey-map-chip-in{from{transform:translate(-50%,-50%) scale(.8);opacity:.2}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.map-mpesa{left:13%;top:20%;border-color:rgba(96,165,250,.4);color:var(--blue-bright)}
+.map-cash{left:13%;top:80%;border-color:rgba(245,196,81,.38);color:var(--yellow)}
+.map-shop{left:87%;top:20%;border-color:rgba(52,211,153,.35);color:#34d399}
+.map-bills{left:87%;top:80%;border-color:rgba(251,113,133,.35);color:#fb7185}
+.journey-ledger-core{left:50%;top:50%;min-width:156px;min-height:60px;gap:9px;transform:translate(-50%,-50%);border-color:rgba(245,196,81,.48);background:linear-gradient(135deg,var(--surface),var(--surface-2));color:var(--text)}
+.journey-ledger-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--yellow-soft);color:var(--yellow);font-size:15px}
+.journey-interaction-hint{margin:-16px 0 18px;color:var(--dim);font-size:12px;font-weight:700}
+.journey-principle{cursor:default}
+.journey-principle>summary{position:relative;display:block;padding-right:24px;cursor:pointer;list-style:none}
+.journey-principle>summary::-webkit-details-marker{display:none}
+.journey-principle>summary::after{content:'+';position:absolute;top:0;right:0;color:var(--yellow);font-size:24px;line-height:1}
+.journey-principle[open]>summary::after{content:'−'}
+.journey-principle>summary:focus-visible{outline:2px solid var(--yellow);outline-offset:5px;border-radius:4px}
+.journey-principle>p{margin-top:12px}
+.journey-principle[open]>p{animation:journey-principle-open .28s ease-out}
+@keyframes journey-principle-open{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.journey-scene h3,.journey-insight h3,.journey-principle h3{margin:0 0 9px;font-size:17px;line-height:1.3}
+.journey-scene p,.journey-insight p,.journey-principle p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.journey-chapter-quote{max-width:850px;margin:42px 0 0;padding:22px 26px;border-left:3px solid var(--yellow);border-radius:0 16px 16px 0;background:var(--surface);color:var(--text);font-family:'Instrument Serif',serif;font-size:clamp(21px,2.7vw,29px);line-height:1.4}
+.journey-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.journey-insight{position:relative;min-height:220px;padding:24px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);overflow:hidden}
+.journey-insight-number{display:grid;place-items:center;width:40px;height:40px;margin-bottom:22px;border:1px solid var(--border-2);border-radius:13px;background:var(--blue-soft);color:var(--blue-bright);font-size:12px;font-weight:850}
+.journey-insight:nth-child(2) .journey-insight-number{background:var(--yellow-soft);color:var(--yellow)}
+.journey-principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.journey-principle{padding:21px 19px;border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(145deg,var(--surface),var(--surface-2))}
+.journey-principle-number{display:block;margin-bottom:18px;color:var(--yellow);font-family:'Bricolage Grotesque',sans-serif;font-size:12px;font-weight:800;letter-spacing:.12em}
+.journey-transition{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:38px;padding-top:24px;border-top:1px solid var(--border)}
+.journey-transition-note{max-width:42ch;margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.journey-transition-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.journey-back-link{color:var(--muted);font-size:13px;font-weight:700;text-decoration:none}
+.journey-back-link:hover{color:var(--text)}
+.journey-end-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:46px auto 0}
+.journey-daily{background:linear-gradient(180deg,var(--bg-2),var(--bg))}
+.journey-underneath{background:radial-gradient(90% 60% at 100% 0%,var(--blue-soft),transparent 75%),var(--bg-2)}
+.journey-what{background:linear-gradient(180deg,var(--bg-2),var(--bg))}
+body.journey-guide-active .buddy-helper{visibility:hidden;opacity:0;pointer-events:none}
+body.journey-page-mode{overflow-x:hidden}
+body.journey-page-mode .journey-active-page{position:relative;min-height:100vh;isolation:isolate}
+body.journey-page-mode .journey-page-progress{position:fixed;z-index:1200;top:76px;left:clamp(16px,5vw,64px);right:clamp(16px,5vw,64px);height:4px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.15);pointer-events:none}
+body.journey-page-mode .journey-page-progress-fill{display:block;width:var(--journey-page-progress);height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--yellow),var(--blue-bright));box-shadow:0 0 18px var(--yellow-glow);animation:journey-progress-fill .8s var(--ease) both}
+@keyframes journey-progress-fill{from{width:0}to{width:var(--journey-page-progress)}}
+body.journey-page-mode .journey-active-page .journey-step-label{animation:journey-page-rise .62s var(--ease) both}
+body.journey-page-mode .journey-active-page .journey-guide-card{animation:journey-page-rise .7s var(--ease) .07s both}
+body.journey-page-mode .journey-active-page .journey-chapter-heading,
+body.journey-page-mode .journey-active-page .sec-head,
+body.journey-page-mode .journey-active-page .problem-intro{animation:journey-page-rise .72s var(--ease) .14s both}
+body.journey-page-mode .journey-active-page .journey-track,
+body.journey-page-mode .journey-active-page .journey-loan-timeline,
+body.journey-page-mode .journey-active-page .journey-money-map,
+body.journey-page-mode .journey-active-page .journey-problems,
+body.journey-page-mode .journey-active-page .journey-scenes,
+body.journey-page-mode .journey-active-page .journey-insights,
+body.journey-page-mode .journey-active-page .journey-principles,
+body.journey-page-mode .journey-active-page .solution-inner,
+body.journey-page-mode .journey-active-page .four-q{animation:journey-page-rise .78s var(--ease) .24s both}
+body.journey-page-mode .journey-active-page .journey-step-label::before{animation:journey-start-pulse 2s ease-out infinite}
+@keyframes journey-page-rise{from{opacity:0;transform:translate3d(0,20px,0);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+body[data-journey-page="1"] #problem{background-image:radial-gradient(80% 60% at 92% 10%,rgba(245,196,81,.13),transparent 75%),linear-gradient(180deg,var(--bg),var(--bg-2))}
+body[data-journey-page="2"] #journey-day{background-image:radial-gradient(75% 55% at 8% 8%,rgba(56,189,248,.14),transparent 75%),linear-gradient(180deg,var(--bg-2),var(--bg))}
+body[data-journey-page="3"] #journey-why{background-image:radial-gradient(75% 65% at 92% 12%,rgba(52,211,153,.13),transparent 72%),linear-gradient(180deg,var(--bg-2),var(--bg))}
+body[data-journey-page="4"] #journey-what{background-image:radial-gradient(75% 55% at 10% 12%,rgba(167,139,250,.16),transparent 75%),linear-gradient(180deg,var(--bg-2),var(--bg))}
+body[data-journey-page="5"] #solution{background-image:radial-gradient(80% 65% at 90% 10%,rgba(52,211,153,.14),transparent 75%),linear-gradient(180deg,var(--bg),var(--bg-2))}
+body.journey-solution-arrive #solution .solution-inner{animation:journey-solution-arrive .85s var(--ease) both}
+@keyframes journey-solution-arrive{0%{opacity:0;transform:translateY(28px) scale(.97);filter:blur(8px)}70%{opacity:1;transform:translateY(-3px) scale(1.01);filter:blur(0)}100%{opacity:1;transform:none}}
+.journey-shatter-overlay{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(112,29,39,.42),transparent 55%),rgba(5,8,18,.96);animation:journey-shatter-exit 2.8s ease-in both}
+.journey-shatter-overlay::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(251,113,133,.28),transparent 48%);animation:journey-shatter-flash .9s ease-out both}
+.journey-shatter-card{position:relative;z-index:2;display:grid;grid-template-columns:clamp(110px,20vw,190px) minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,30px);width:min(700px,calc(100vw - 36px));padding:clamp(18px,4vw,36px);border:1px solid rgba(251,113,133,.75);border-radius:28px;background:linear-gradient(135deg,rgba(42,19,32,.98),rgba(17,24,39,.98));box-shadow:0 28px 100px rgba(0,0,0,.55),0 0 60px rgba(251,113,133,.28);animation:journey-pain-card-shake 1.35s cubic-bezier(.2,.8,.25,1) both}
+.journey-shatter-card img{width:100%;height:clamp(130px,26vw,235px);object-fit:contain;filter:drop-shadow(0 10px 24px rgba(251,113,133,.36));animation:journey-buddy-frustrated .16s ease-in-out 5}
+.journey-shatter-kicker{display:block;margin-bottom:12px;color:#fda4af;font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+.journey-shatter-card h2{margin:0 0 10px;color:#fff;font-size:clamp(25px,5vw,48px);line-height:1.04}
+.journey-shatter-card p{max-width:38ch;margin:0;color:#d1d5db;font-size:clamp(13px,1.7vw,16px);line-height:1.6}
+.journey-shatter-shards{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 12px rgba(220,235,255,.48))}
+.journey-shatter-shards polygon{fill:rgba(224,231,255,.14);stroke:rgba(255,255,255,.96);stroke-width:3.5;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:journey-shard-burst 1.9s cubic-bezier(.16,.76,.28,1) .22s both}
+.journey-shatter-shards polygon:nth-child(1){--shard-x:-18vw;--shard-y:-18vh;--shard-r:-24deg}
+.journey-shatter-shards polygon:nth-child(2){--shard-x:-20vw;--shard-y:12vh;--shard-r:18deg}
+.journey-shatter-shards polygon:nth-child(3){--shard-x:-12vw;--shard-y:22vh;--shard-r:-17deg}
+.journey-shatter-shards polygon:nth-child(4){--shard-x:18vw;--shard-y:-19vh;--shard-r:20deg}
+.journey-shatter-shards polygon:nth-child(5){--shard-x:21vw;--shard-y:10vh;--shard-r:-16deg}
+.journey-shatter-shards polygon:nth-child(6){--shard-x:13vw;--shard-y:23vh;--shard-r:25deg}
+@keyframes journey-shatter-exit{0%,82%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes journey-shatter-flash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@keyframes journey-pain-card-shake{0%{opacity:0;transform:scale(.78) rotate(-3deg)}12%{opacity:1;transform:scale(1.03) rotate(1deg)}22%{transform:translateX(-8px) rotate(-1deg)}32%{transform:translateX(7px) rotate(1deg)}42%{transform:translateX(-4px)}56%{transform:scale(1) rotate(0)}78%{opacity:1;transform:scale(.97) translateY(8px)}100%{opacity:0;transform:scale(.78) translateY(32px)}}
+@keyframes journey-buddy-frustrated{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg) translateX(-3px)}}
+@keyframes journey-shard-burst{to{transform:translate3d(var(--shard-x),var(--shard-y),0) rotate(var(--shard-r));opacity:0}}
+@media(max-width:820px){.journey-scenes,.journey-insights{grid-template-columns:1fr}.journey-principles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.journey-trail{left:22px;width:48px;transform:none}.journey-problems{grid-template-columns:minmax(0,1fr);gap:16px;padding-left:52px}.journey-problems .p-card:nth-child(n){grid-column:1}.journey-guide-card{margin-bottom:30px}.journey-guide-card img{width:60px;height:68px}.journey-scenes{grid-template-columns:1fr}.journey-scene{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 14px;padding:14px}.journey-scene-art{grid-row:1/3;height:100%;min-height:95px;margin:0}.journey-scene-art svg{width:64px;height:64px}.journey-loan-timeline{grid-template-columns:1fr;gap:0;max-width:560px;margin-top:0;padding-left:50px}.journey-loan-timeline::before{top:31px;bottom:31px;left:23px;right:auto;width:2px;height:auto}.journey-timeline-step{min-height:74px;display:grid;grid-template-columns:48px minmax(0,1fr);justify-items:start;gap:12px;text-align:left}.journey-travelling-coin{top:17px;left:9px;transform:none}.journey-chapter.journey-in-view .journey-travelling-coin{animation:journey-coin-travel-vertical 3.5s ease-in-out infinite alternate}@keyframes journey-coin-travel-vertical{from{top:17px}to{top:calc(100% - 45px)}}.journey-money-map{height:245px;margin:0 auto 30px}.journey-map-chip{min-width:78px;padding:8px 10px;font-size:10px}.journey-ledger-core{min-width:130px;min-height:52px;font-size:10px}.journey-ledger-icon{width:26px;height:26px}.journey-transition{align-items:flex-start;flex-direction:column}.journey-transition-actions{width:100%;justify-content:space-between}.journey-hook::after{right:12px;top:-18px;font-size:125px}.journey-principles{grid-template-columns:1fr}.journey-insight{min-height:0}.journey-shatter-card{grid-template-columns:84px minmax(0,1fr);padding:17px;gap:12px}.journey-shatter-card img{height:124px}.journey-shatter-card p{font-size:12px}}
+@supports (animation-timeline:view()){.journey-scenes .journey-scene-art svg{animation:journey-scene-pop linear both;animation-timeline:view();animation-range:entry 0% entry 65%}.journey-money-map>svg path{animation:journey-map-draw linear both;animation-timeline:view();animation-range:entry 0% entry 65%}.journey-map-chip{animation:journey-map-chip-in linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
+@media(prefers-reduced-motion:reduce){.journey-chapter.journey-in-view .journey-guide-card img,.journey-chapter.journey-in-view .journey-scene-art svg,.journey-chapter.journey-in-view .journey-travelling-coin,.journey-chapter.journey-in-view .journey-money-map>svg path,.journey-chapter.journey-in-view .journey-map-chip,.journey-principle[open]>p,.journey-start-pulse,body.journey-page-mode .journey-active-page *,body.journey-page-mode .journey-active-page .journey-step-label::before,body.journey-page-mode .journey-page-progress-fill,.journey-shatter-overlay,.journey-shatter-card,.journey-shatter-card img,.journey-shatter-shards polygon{animation:none!important}.journey-scene,.journey-guide-card,.journey-scene-art svg,.journey-scene-art,.journey-start-cta,body.journey-page-mode .journey-page-progress-fill{transition:none}}
 .p-card{position:relative;padding:26px 24px 24px;border-radius:var(--radius-lg);background:linear-gradient(150deg,var(--surface),var(--surface-2));border:1px solid var(--border);box-shadow:0 12px 30px rgba(0,0,0,.12);overflow:hidden;transition:border-color .3s,transform .3s var(--ease),background .3s,box-shadow .3s}
 .p-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--yellow),var(--blue-bright),transparent);opacity:.28;transition:opacity .3s}
 .p-card:hover{border-color:rgba(245,196,81,.48);transform:translateY(-4px);background:linear-gradient(150deg,var(--surface-2),var(--surface));box-shadow:0 18px 38px rgba(0,0,0,.2)}
@@ -774,9 +936,15 @@ section{position:relative}
 .buddy-helper-toggle{position:relative;display:grid;place-items:end center;width:82px;height:92px;padding:0;background:transparent;pointer-events:auto;filter:drop-shadow(0 7px 10px rgba(0,0,0,.22))}
 .buddy-helper-art{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;transform:translate(var(--buddy-shift-x,0),var(--buddy-shift-y,0)) rotate(var(--buddy-tilt,0deg));transform-origin:50% 85%;transition:transform .22s ease}
 .buddy-helper-toggle.is-reacting .buddy-helper-art{animation:buddy-gesture .45s ease-out}
+.buddy-helper-toggle.is-reacting[data-gesture="nod"] .buddy-helper-art{animation:buddy-nod .5s ease-out}
+.buddy-helper-toggle.is-reacting[data-gesture="wiggle"] .buddy-helper-art{animation:buddy-wiggle .5s ease-out}
+.buddy-helper-toggle.is-reacting[data-gesture="lean"] .buddy-helper-art{animation:buddy-lean .5s ease-out}
 .buddy-helper-hint{position:absolute;top:7px;right:3px;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--bg);border-radius:50%;background:var(--yellow);color:#152036;font-size:13px;font-weight:850}
 @keyframes buddy-bubble-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes buddy-gesture{0%,100%{transform:translate(var(--buddy-shift-x,0),var(--buddy-shift-y,0)) rotate(var(--buddy-tilt,0deg)) scale(1)}45%{transform:translate(var(--buddy-shift-x,0),-5px) rotate(var(--buddy-tilt,0deg)) scale(1.06)}}
+@keyframes buddy-nod{0%,100%{transform:translate(var(--buddy-shift-x,0),var(--buddy-shift-y,0)) rotate(var(--buddy-tilt,0deg)) scale(1)}35%{transform:translate(var(--buddy-shift-x,0),calc(var(--buddy-shift-y,0px) + 3px)) rotate(calc(var(--buddy-tilt,0deg) - 5deg)) scale(.98)}70%{transform:translate(var(--buddy-shift-x,0),calc(var(--buddy-shift-y,0px) - 2px)) rotate(calc(var(--buddy-tilt,0deg) + 3deg)) scale(1.03)}}
+@keyframes buddy-wiggle{0%,100%{transform:translate(var(--buddy-shift-x,0),var(--buddy-shift-y,0)) rotate(var(--buddy-tilt,0deg)) scale(1)}25%{transform:translate(var(--buddy-shift-x,0),var(--buddy-shift-y,0)) rotate(calc(var(--buddy-tilt,0deg) - 8deg)) scale(1.02)}55%{transform:translate(var(--buddy-shift-x,0),var(--buddy-shift-y,0)) rotate(calc(var(--buddy-tilt,0deg) + 8deg)) scale(1.02)}80%{transform:translate(var(--buddy-shift-x,0),var(--buddy-shift-y,0)) rotate(calc(var(--buddy-tilt,0deg) - 3deg)) scale(1)}}
+@keyframes buddy-lean{0%,100%{transform:translate(var(--buddy-shift-x,0),var(--buddy-shift-y,0)) rotate(var(--buddy-tilt,0deg)) scale(1)}40%{transform:translate(calc(var(--buddy-shift-x,0px) - 4px),var(--buddy-shift-y,0)) rotate(calc(var(--buddy-tilt,0deg) - 9deg)) scale(1.04)}80%{transform:translate(calc(var(--buddy-shift-x,0px) + 4px),var(--buddy-shift-y,0)) rotate(calc(var(--buddy-tilt,0deg) + 7deg)) scale(1)}}
 @media(max-width:600px){.buddy-helper{right:8px;bottom:10px}.buddy-helper-toggle{width:70px;height:80px}.buddy-helper-bubble{max-width:min(230px,calc(100vw - 24px))}}
 @media(prefers-reduced-motion:reduce){.buddy-helper-toggle,.buddy-helper-bubble,.buddy-helper-art{animation:none!important;transition:none!important}}
 @media(max-width:640px){.feature-showcase{grid-template-columns:1fr}.feature-showcase-item{padding:14px}.phone-pair{width:min(306px,calc(82vw - 14px));border-width:7px;border-radius:30px}}
@@ -1326,6 +1494,7 @@ section{position:relative}
             Watch the demo
           </a>
         </div>
+        <a class="journey-start-cta" href="?journey=1"><span class="journey-start-pulse" aria-hidden="true"></span><span data-journey-copy="journeyStart">Follow the money story, one page at a time →</span></a>
         <div class="hero-trust">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No bank login</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Works offline</span>
@@ -1369,18 +1538,30 @@ section{position:relative}
 </div>
 
 <!-- ============ PROBLEM ============ -->
-<section class="sec problem" id="problem">
+<section class="sec problem journey-chapter" id="problem" data-journey-guide-chapter>
   <div class="wrap">
+    <div class="journey-step-label" data-journey-copy="step1Label">01 / 05 · Follow the money trail</div>
     <div class="sec-head reveal">
       <span class="sec-eyebrow">The everyday money squeeze · 01</span>
       <h2>Sales were good.<br>So why is the till <span class="accent">empty?</span></h2>
       <p>Salary imeingia; rent has dibs. The shop needs stock. Tokens have gone. Fare is negotiating with lunch. The month is halfway through and your money has somehow attended more meetings than you have.</p>
     </div>
+    <aside class="journey-guide-card">
+      <img src="buddy_wave.png" alt="" aria-hidden="true">
+      <div><span class="journey-guide-name" data-journey-copy="guideName">PesaBuddy · your guide</span><p data-journey-copy="guide1">We’ll follow the trail together: no blame, just clues. Ready?</p></div>
+    </aside>
     <div class="problem-intro reveal">
       <div class="quote">“Biashara ilikuwa busy. Mbona till iko empty?”</div>
       <p class="side-note">The boda was on the road since dawn, but fuel and repairs got paid first. The teacher’s salary landed and fees were waiting at the door. The family bought shopping, then forgot what was actually in the cupboard. Different lives, same plot twist: the money went somewhere. The question is where—and what’s already waiting for the rest.</p>
     </div>
-    <div class="problem-grid">
+    <div class="journey-track" id="journeyProblemTrack">
+      <svg class="journey-trail" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path class="journey-trail-track" d="M50 0 C18 95 82 155 50 250 C18 345 82 405 50 500 C18 595 82 655 50 750 C18 845 82 905 50 1000"></path>
+        <path class="journey-trail-progress" d="M50 0 C18 95 82 155 50 250 C18 345 82 405 50 500 C18 595 82 655 50 750 C18 845 82 905 50 1000"></path>
+        <circle class="journey-trail-halo" r="13" cx="50" cy="0"></circle>
+        <circle class="journey-trail-orb" r="6" cx="50" cy="0"></circle>
+      </svg>
+      <div class="problem-grid journey-problems">
       <article class="p-card reveal sticker-peel" style="--d:0ms"><span class="num">REALITY 01</span><h3>Your money has gone on a tour</h3><p>M-Pesa, cash, bank, till sales, side gig. The evidence is everywhere; now you’re doing unpaid detective work across messages, receipts and “I’ll remember.”</p><span class="tag">Case file: your own money.</span></article>
       <article class="p-card reveal sticker-peel" style="--d:60ms"><span class="num">REALITY 02</span><h3>That balance is already fully booked</h3><p>The app says KSh 5,000. Rent, fuel, stock, fees and home have each quietly reserved a piece. Your balance forgot to mention the guest list.</p><span class="tag">See what’s actually free.</span></article>
       <article class="p-card reveal sticker-peel" style="--d:120ms"><span class="num">REALITY 03</span><h3>Income has its own calendar</h3><p>Casual work, commission, biashara and freelance pay don’t always arrive on the same polite date every month. The bills, somehow, remain punctual.</p><span class="tag">Plan for the money you get.</span></article>
@@ -1390,13 +1571,149 @@ section{position:relative}
       <article class="p-card reveal sticker-peel" style="--d:0ms"><span class="num">REALITY 07</span><h3>Next month has already sent the invoice</h3><p>Fees, uniforms, repairs, rent, stock and family events are warming up in the wings. A heads-up gives you a chance to plan before the dramatic entrance.</p><span class="tag">Future you deserves a warning.</span></article>
       <article class="p-card reveal sticker-peel" style="--d:60ms"><span class="num">REALITY 08</span><h3>Your life did not come with a template</h3><p>A teacher, mama mboga, boda rider, household, student and duka owner have different money realities. A one-size budget has clearly never waited for matatu change.</p><span class="tag">Start with your kind of life.</span></article>
       <article class="p-card reveal sticker-peel" style="--d:120ms"><span class="num">REALITY 09</span><h3>Rebuilding last week is a second job</h3><p>Which receipt was that? Who sent the money? Was it Tuesday or “around Tuesday”? You have better things to do than investigate your own lunch.</p><span class="tag">Less guesswork. More actual life.</span></article>
+      </div>
+    </div>
+    <div class="journey-hook">
+      <span class="journey-hook-kicker" data-journey-copy="hookKicker">One question before we move on</span>
+      <h3 data-journey-copy="hookTitle">Ever lent someone money, tracked the date yourself, and still heard “kesho”?</h3>
+      <p data-journey-copy="hookBody">That is not a budgeting failure. It is the kind of everyday money chase that keeps following people into the next day.</p>
+      <a class="btn btn-primary sticker-peel" href="#journey-day"><span data-journey-copy="next1">Yes, I know that “kesho.” Show me the day-to-day.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MONEY JOURNEY: DAILY LIFE ============ -->
+<section class="sec journey-chapter journey-daily" id="journey-day" data-journey-guide-chapter>
+  <div class="wrap">
+    <div class="journey-step-label" data-journey-copy="step2Label">02 / 05 · The day-to-day</div>
+    <aside class="journey-guide-card">
+      <img src="buddy_shrug.png" alt="" aria-hidden="true">
+      <div><span class="journey-guide-name" data-journey-copy="guideName">PesaBuddy · your guide</span><p data-journey-copy="guide2">Let’s walk through an ordinary day. The plot is annoyingly familiar.</p></div>
+    </aside>
+    <div class="journey-chapter-heading">
+      <span class="sec-eyebrow" data-journey-copy="dayEyebrow">HOW IT SHOWS UP</span>
+      <h2 data-journey-copy="dayTitle" data-journey-html>It’s not one big problem.<br>It’s <span class="accent">Tuesday.</span></h2>
+      <p data-journey-copy="dayIntro">Money pressure often arrives as small, ordinary moments that pile up: a promise to repay, stock to replace, a bill due before the next payment.</p>
+    </div>
+    <div class="journey-loan-timeline" aria-hidden="true">
+      <div class="journey-timeline-step"><span class="journey-timeline-dot">01</span><span data-journey-copy="loanMoment1">KSh 2,000 lent</span></div>
+      <div class="journey-timeline-step"><span class="journey-timeline-dot">02</span><span data-journey-copy="loanMoment2">“Kesho,” they said</span></div>
+      <div class="journey-timeline-step"><span class="journey-timeline-dot">03</span><span data-journey-copy="loanMoment3">Three weeks. Still asking.</span></div>
+      <span class="journey-travelling-coin" aria-hidden="true">K</span>
+    </div>
+    <div class="journey-scenes">
+      <article class="journey-scene">
+        <div class="journey-scene-art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="21" y="13" width="58" height="74" rx="9" class="soft-fill"></rect><path d="M34 34h30M34 47h18M34 68l9 9 22-24" class="accent-stroke"></path><circle cx="69" cy="27" r="4" fill="currentColor" stroke="none"></circle></svg>
+        </div>
+        <h3 data-journey-copy="loanTitle">“Kesho” has moved again</h3>
+        <p data-journey-copy="loanBody">You lent KSh 2,000, agreed on a date, and now you’re searching chats to remember what was promised. A record helps you keep the facts; it can’t make someone repay.</p>
+      </article>
+      <article class="journey-scene">
+        <div class="journey-scene-art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="29" width="34" height="48" rx="7" class="soft-fill"></rect><rect x="54" y="29" width="34" height="48" rx="7" class="soft-fill"></rect><path d="M22 43h14M64 43h14M46 53h8M50 47l6 6-6 6" class="accent-stroke"></path><path d="M21 21h16M63 21h16"></path></svg>
+        </div>
+        <h3 data-journey-copy="shopTitle">The till and home share a pocket</h3>
+        <p data-journey-copy="shopBody">A sale covers groceries; tomorrow’s stock still needs paying for. If business and household money blur together, it’s hard to tell how the biashara is really doing.</p>
+      </article>
+      <article class="journey-scene">
+        <div class="journey-scene-art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="19" width="68" height="62" rx="9" class="soft-fill"></rect><path d="M16 38h68M33 12v15M67 12v15M31 53h12M57 53h12M31 66h12" class="accent-stroke"></path><circle cx="70" cy="68" r="9" fill="var(--bg-2)"></circle><path d="M70 63v6l4 2"></path></svg>
+        </div>
+        <h3 data-journey-copy="billsTitle">Bills arrive before income does</h3>
+        <p data-journey-copy="billsBody">Rent, fees and stock have dates. A customer payment or casual job may not. You’re planning around a calendar that only one side follows.</p>
+      </article>
+    </div>
+    <blockquote class="journey-chapter-quote" data-journey-copy="dayQuote">The stress isn’t only “not enough.” It’s having to remember every promise, date and shilling at once.</blockquote>
+    <div class="journey-transition">
+      <p class="journey-transition-note" data-journey-copy="note2">There’s a reason the same money puzzle keeps returning.</p>
+      <div class="journey-transition-actions">
+        <a class="journey-back-link" href="#problem" data-journey-copy="back1">← Back to the trail</a>
+        <a class="btn btn-primary sticker-peel" href="#journey-why"><span data-journey-copy="next2">What keeps making it hard? →</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MONEY JOURNEY: WHY IT REPEATS ============ -->
+<section class="sec journey-chapter journey-underneath" id="journey-why" data-journey-guide-chapter>
+  <div class="wrap">
+    <div class="journey-step-label" data-journey-copy="step3Label">03 / 05 · What’s underneath</div>
+    <aside class="journey-guide-card">
+      <img src="buddy_gasp.png" alt="" aria-hidden="true">
+      <div><span class="journey-guide-name" data-journey-copy="guideName">PesaBuddy · your guide</span><p data-journey-copy="guide3">Quick plot twist: this isn’t a character flaw. The pieces are scattered.</p></div>
+    </aside>
+    <div class="journey-chapter-heading">
+      <span class="sec-eyebrow" data-journey-copy="whyEyebrow">WHY IT KEEPS REPEATING</span>
+      <h2 data-journey-copy="whyTitle" data-journey-html>Your life is not a spreadsheet.<br>Your money still needs a <span class="accent">clear trail.</span></h2>
+      <p data-journey-copy="whyIntro">Different income, shared responsibilities and money in different places make “just budget better” an incomplete answer. The problem is the missing picture, not a lack of effort.</p>
+    </div>
+    <div class="journey-money-map" aria-hidden="true">
+      <svg viewBox="0 0 700 240" preserveAspectRatio="none">
+        <path d="M92 48 C190 48 205 120 350 120"></path>
+        <path d="M92 192 C190 192 205 120 350 120"></path>
+        <path d="M608 48 C510 48 495 120 350 120"></path>
+        <path d="M608 192 C510 192 495 120 350 120"></path>
+      </svg>
+      <span class="journey-map-chip map-mpesa" data-journey-copy="mapMpesa">M-Pesa</span>
+      <span class="journey-map-chip map-cash" data-journey-copy="mapCash">Cash</span>
+      <span class="journey-map-chip map-shop" data-journey-copy="mapShop">Biashara</span>
+      <span class="journey-map-chip map-bills" data-journey-copy="mapBills">Bills</span>
+      <span class="journey-ledger-core"><span class="journey-ledger-icon" aria-hidden="true">K</span><span data-journey-copy="mapLedger">One clear view</span></span>
+    </div>
+    <div class="journey-insights">
+      <article class="journey-insight"><span class="journey-insight-number">01</span><h3 data-journey-copy="recordsTitle">The evidence is scattered</h3><p data-journey-copy="recordsBody">M-Pesa messages, cash, a bank account, till sales and a note in your phone don’t automatically become one trustworthy record.</p></article>
+      <article class="journey-insight"><span class="journey-insight-number">02</span><h3 data-journey-copy="balanceTitle">A balance hides commitments</h3><p data-journey-copy="balanceBody">The number on screen can include rent, fees, stock or debt you already owe. One balance can’t explain what is actually free to use.</p></article>
+      <article class="journey-insight"><span class="journey-insight-number">03</span><h3 data-journey-copy="timingTitle">Your income has its own rhythm</h3><p data-journey-copy="timingBody">Casual work, biashara and customer payments can be uneven. Fixed bills keep their dates anyway. A plan must make room for both.</p></article>
+    </div>
+    <div class="journey-transition">
+      <p class="journey-transition-note" data-journey-copy="note3">So what would make the next decision feel clearer?</p>
+      <div class="journey-transition-actions">
+        <a class="journey-back-link" href="#journey-day" data-journey-copy="back2">← Back to daily life</a>
+        <a class="btn btn-primary sticker-peel" href="#journey-what"><span data-journey-copy="next3">Let’s define what would help →</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MONEY JOURNEY: WHAT WOULD HELP ============ -->
+<section class="sec journey-chapter journey-what" id="journey-what" data-journey-guide-chapter>
+  <div class="wrap">
+    <div class="journey-step-label" data-journey-copy="step4Label">04 / 05 · What would help</div>
+    <aside class="journey-guide-card">
+      <img src="buddy_smug.png" alt="" aria-hidden="true">
+      <div><span class="journey-guide-name" data-journey-copy="guideName">PesaBuddy · your guide</span><p data-journey-copy="guide4">Let’s ask for useful tools, not magic. Nobody can make “kesho” keep a promise.</p></div>
+    </aside>
+    <div class="journey-chapter-heading">
+      <span class="sec-eyebrow" data-journey-copy="whatEyebrow">A BETTER KIND OF HELP</span>
+      <h2 data-journey-copy="whatTitle" data-journey-html>Not another lecture.<br>A <span class="accent">clearer next step.</span></h2>
+      <p data-journey-copy="whatIntro">A useful money tool should help you see what happened, what’s already spoken for and what choices are in front of you—without pretending to control your life.</p>
+    </div>
+    <p class="journey-interaction-hint" data-journey-copy="principleHint">Tap each step to unpack it.</p>
+    <div class="journey-principles">
+      <details class="journey-principle" open><summary><span class="journey-principle-number" data-journey-copy="principleCapture">01 / CAPTURE</span><h3 data-journey-copy="captureTitle">Bring the evidence together</h3></summary><p data-journey-copy="captureBody">Collect transactions you choose to import, then review suggestions before they enter your records.</p></details>
+      <details class="journey-principle"><summary><span class="journey-principle-number" data-journey-copy="principleSee">02 / SEE</span><h3 data-journey-copy="commitTitle">Separate balance from commitments</h3></summary><p data-journey-copy="commitBody">Make bills, budgets and upcoming costs visible beside your balance, so “available” means more than one number.</p></details>
+      <details class="journey-principle"><summary><span class="journey-principle-number" data-journey-copy="principleTrack">03 / TRACK</span><h3 data-journey-copy="debtTitle">Write down who owes what</h3></summary><p data-journey-copy="debtBody">Keep amounts, dates and payment history in view. A record helps you follow up; it can’t guarantee someone will pay.</p></details>
+      <details class="journey-principle"><summary><span class="journey-principle-number" data-journey-copy="principlePlan">04 / PLAN</span><h3 data-journey-copy="rhythmTitle">Plan around real-life timing</h3></summary><p data-journey-copy="rhythmBody">Make room for changing income and everyday priorities, with records available even when the network is not.</p></details>
+    </div>
+    <div class="journey-transition">
+      <p class="journey-transition-note" data-journey-copy="note4">Now let’s see how PesaPlanner approaches those needs.</p>
+      <div class="journey-transition-actions">
+        <a class="journey-back-link" href="#journey-why" data-journey-copy="back3">← Back to what’s underneath</a>
+        <a class="btn btn-primary sticker-peel" href="#solution"><span data-journey-copy="next4">Show me PesaPlanner →</span></a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ============ SOLUTION ============ -->
-<section class="sec solution">
+<section class="sec solution journey-chapter" id="solution" data-journey-guide-chapter>
   <div class="wrap">
+    <div class="journey-step-label" data-journey-copy="step5Label">05 / 05 · How PesaPlanner helps</div>
+    <aside class="journey-guide-card">
+      <img src="buddy_excited.png" alt="" aria-hidden="true">
+      <div><span class="journey-guide-name" data-journey-copy="guideName">PesaBuddy · your guide</span><p data-journey-copy="guide5">Here’s how PesaPlanner helps you keep the trail. It won’t make a debtor pay, but it can help you remember what happened.</p></div>
+    </aside>
     <div class="solution-inner reveal">
       <span class="sec-eyebrow" style="display:inline-flex">The Solution · 02</span>
       <h2>Meet <span class="accent">PesaPlanner.</span><br>Your money’s unofficial investigator.</h2>
@@ -1412,6 +1729,11 @@ section{position:relative}
     <div class="reveal" style="text-align:center;margin-top:56px;max-width:760px;margin-left:auto;margin-right:auto">
       <p style="font-size:16.5px;color:var(--muted);line-height:1.75">PesaPlanner is not a bank, lender or M-Pesa replacement. It’s for the Kenyan money plot: <span style="color:var(--blue-bright);font-weight:600">salary day, M-Pesa messages, biashara stock, matatu fare, rent, fees, HELB, household bills, uneven income and the debt that was meant to be paid “kesho.”</span> Your records and choices stay yours.</p>
       <p class="serif" style="font-size:22px;color:var(--yellow);margin-top:32px">“Nitajipanga” is a lovely speech. Let’s give it supporting evidence.</p>
+    </div>
+    <div class="journey-end-actions">
+      <a class="journey-back-link" href="#journey-what" data-journey-copy="back4">← Back to what would help</a>
+      <a class="btn btn-ghost" href="#demo" data-journey-copy="watchDemo">See the walkthrough</a>
+      <a class="btn btn-primary sticker-peel" href="#plans" data-journey-copy="seePlans">Explore plans</a>
     </div>
   </div>
 </section>
@@ -2157,12 +2479,13 @@ section{position:relative}
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const id = link.getAttribute('href');
-      if (!id || id === '#') return;
+      if (!id || id === '#' || id.charAt(0) !== '#') return;
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
       const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-      window.scrollTo({ top, behavior: 'smooth' });
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      window.scrollTo({ top, behavior });
     });
   });
 })();
@@ -3420,36 +3743,129 @@ body,:root{transition:background-color .22s ease,color .22s ease}
   var languagePicker = document.getElementById('siteLanguage');
   var copy = {
     en: {
-      button: 'Ask PesaBuddy for a hint',
-      close: 'Close Buddy hint',
-      welcome: 'Wondering what to explore? I can help you find your way.',
-      card: 'Hmm, looking at {topic}? Need a hand?',
-      screen: 'Want a closer look? Tap the screen to zoom in.',
-      plans: 'Comparing plans? I can help you find a good fit.'
+      button: 'Chat with PesaBuddy',
+      continue: 'Continue chat with PesaBuddy',
+      close: 'Close PesaBuddy chat',
+      welcome: [
+        'Need a money clue? Si hiyo ni wewe ama utakataa? Tap me again for another clue.',
+        'Your budget says hi. It also asked me to check on you.',
+        'Looking for where the money went? Even the receipts are nervous.'
+      ],
+      card: [
+        'Looking at {topic}? Si hiyo ni wewe ama utakataa? Let’s investigate.',
+        'That {topic} caught your eye. Go on, I won’t tell your budget.',
+        '{topic}, huh? Responsible choices look good on you. Suspicious.'
+      ],
+      screen: [
+        'Tap to zoom. No need to squint; your secrets are safe with me.',
+        'Go closer—those details won’t reveal themselves. Usually.',
+        'Zoom in; guessing where the money went is last month’s strategy.'
+      ],
+      plans: [
+        'Comparing plans? Choose the fit, not the shiny button. Your wallet is watching.',
+        'Let’s check what you need before FOMO writes the budget.',
+        'Read first, pay later. I am giving you my very professional side-eye.'
+      ]
     },
     sw: {
-      button: 'Muulize PesaBuddy akusaidie',
-      close: 'Funga kidokezo cha Buddy',
-      welcome: 'Unatafuta cha kuchunguza? Naweza kukuonyesha njia.',
-      card: 'Unaangalia {topic}? Nikusaidie?',
-      screen: 'Unataka kuona zaidi? Gusa picha ili kuikuza.',
-      plans: 'Unalinganisha mipango? Naweza kukusaidia uchague.'
+      button: 'Ongea na PesaBuddy',
+      continue: 'Endelea kuongea na PesaBuddy',
+      close: 'Funga mazungumzo na Buddy',
+      welcome: [
+        'Tukague pesa zilienda wapi? Si wewe huyo, au utakataa? Niguse tena kwa kidokezo kingine.',
+        'Bajeti yako imenituma nikusalimie. Na pia niulize kuhusu ile manunuzi ya ghafla. Kidogo tu.',
+        'Risiti zimeanza kuwa na wasiwasi. Tuzitafute?'
+      ],
+      card: [
+        'Unaangalia {topic}? Si wewe huyo, au utakataa? Tuchunguze.',
+        '{topic} imekushika macho? Endelea, sitamwambia bajeti yako.',
+        'Umechagua {topic}? Hiyo ni hatua ya maana—sasa isiwe ya kuigiza tu.'
+      ],
+      screen: [
+        'Gusa ili kukuza. Huhitaji kukodoa macho; sitasema.',
+        'Karibia uone maelezo—hata matumizi hayawezi kujificha milele.',
+        'Kuza picha; kubashiri pesa zilienda wapi ni mpango wa mwezi uliopita.'
+      ],
+      plans: [
+        'Unalinganisha mipango? Chagua inayokufaa, si kitufe kinachong’aa. Pochi inakuangalia.',
+        'Tuangalie unachohitaji kabla ya presha kupanga bajeti yako.',
+        'Soma kwanza, lipa baadaye. Huo ndio ushauri wangu wa kitaalamu.'
+      ]
     },
     sheng: {
-      button: 'Uliza PesaBuddy',
-      close: 'Funga hint ya Buddy',
-      welcome: 'Unaangalia nini? Nikuonyeshe njia.',
-      card: 'Unaangalia {topic}? Nikuonyeshe vile inawork?',
-      screen: 'Unataka kuzoom? Tap picha.',
-      plans: 'Una-compare plans? Nikuhelp uchague inayokufaa.'
+      button: 'Story na PesaBuddy',
+      continue: 'Endelea kustory na PesaBuddy',
+      close: 'Funga story ya Buddy',
+      welcome: [
+        'Doh imepotelea wapi? Si hiyo ni wewe ama utakataa? Tap tena kwa clue ingine.',
+        'Budget yako imeniambia nikusalimie—na kuuliza kuhusu hiyo impulse buy. Kidogo tu.',
+        'Receipts zimeanza kutetemeka. Tuziangalie?'
+      ],
+      card: [
+        'Unaangalia {topic}? Si hiyo ni wewe ama utakataa? Tuchunguze.',
+        '{topic} imekushika? Tap tu, sitaambia budget yako.',
+        'Umechagua {topic}? Responsible vibes—lakini tusijifanye, tuifungue.'
+      ],
+      screen: [
+        'Tap kuzoom; macho yako yasifanye overtime.',
+        'Zoom in tuone details; transactions haziwezi kujificha forever.',
+        'Ingia karibu. Kubashiri doh ilienda wapi ni plan ya last month.'
+      ],
+      plans: [
+        'Una-compare plans? Chagua fit, sio button inashine. Wallet yako inakuwatch.',
+        'Tukague unahitaji nini kabla FOMO iandike budget.',
+        'Soma kwanza, lipa baadaye—hiyo ndio advice yangu ya kienyeji.'
+      ]
     },
     fr: {
-      button: 'Demander un conseil à PesaBuddy',
-      close: 'Fermer le conseil de Buddy',
-      welcome: 'Vous cherchez quoi explorer ? Je peux vous guider.',
-      card: 'Vous regardez « {topic} » ? Un coup de main ?',
-      screen: 'Pour voir de plus près, touchez l’image pour zoomer.',
-      plans: 'Vous comparez les offres ? Je peux vous aider à choisir.'
+      button: 'Parler avec PesaBuddy',
+      continue: 'Continuer la conversation avec PesaBuddy',
+      close: 'Fermer la conversation avec Buddy',
+      welcome: [
+        'On cherche où est passé l’argent ? C’est bien toi, ou tu vas nier ? Retouche-moi pour un autre indice.',
+        'Ton budget m’a demandé de prendre de tes nouvelles. Il s’inquiète pour cet achat mystère.',
+        'Les reçus commencent à transpirer. On les regarde ?'
+      ],
+      card: [
+        'Tu regardes « {topic} » ? C’est bien toi, ou tu vas nier ? Enquêtons.',
+        '« {topic} » a attiré ton regard. Vas-y, je ne le dirai pas à ton budget.',
+        '« {topic} », hein ? Les choix responsables te vont bien. Suspect.'
+      ],
+      screen: [
+        'Touchez pour zoomer. Inutile de plisser les yeux, je ne juge pas.',
+        'Regardons de plus près : les détails ne se dévoilent pas seuls.',
+        'Zoomez : deviner où l’argent est passé, c’était le plan du mois dernier.'
+      ],
+      plans: [
+        'Vous comparez les offres ? Choisissez ce qui vous convient, pas le bouton brillant.',
+        'Vérifions vos besoins avant de laisser le FOMO gérer le budget.',
+        'Lisez d’abord, payez ensuite. C’est mon conseil très professionnel.'
+      ]
+    },
+    mix: {
+      button: 'Ongea na PesaBuddy',
+      continue: 'Endelea na story na PesaBuddy',
+      close: 'Funga story ya Buddy',
+      welcome: [
+        'Doh ilienda wapi? Si hiyo ni wewe ama utakataa? Tap tena for another clue.',
+        'Budget yako imeniambia nikusalimie—na kuuliza kuhusu ile impulse buy. Kidogo tu.',
+        'Receipts zimeanza kuwa na pressure. Tuziangalie?'
+      ],
+      card: [
+        'Looking at {topic}? Si hiyo ni wewe ama utakataa? Tuchunguze.',
+        '{topic} imekushika macho? Tap tu, sitaambia budget yako.',
+        'Responsible choice? Ama ni curiosity tu? Either way, niko hapa.'
+      ],
+      screen: [
+        'Tap kuzoom. Huna haja ya kukodoa macho; details ziko hapa.',
+        'Zoom in, tuone facts—guessing ilikuwa plan ya mwezi uliopita.',
+        'Karibia kidogo; receipts ziko ready kuongea.'
+      ],
+      plans: [
+        'Unacompare plans? Chagua fit, sio button inashine. Wallet yako inakuwatch.',
+        'Tukague unahitaji nini kabla FOMO iingilie budget.',
+        'Soma kwanza, lipa baadaye. Niko na side-eye kidogo.'
+      ]
     }
   };
   var poses = {
@@ -3474,6 +3890,11 @@ body,:root{transition:background-color .22s ease,color .22s ease}
   var activeTarget = null;
   var activeMessage = 'welcome';
   var activeTopic = '';
+  var activeLineIndex = 0;
+  var dialogueCounts = {};
+  var poseCounts = {};
+  var gestureCounts = {};
+  var gestures = ['bounce', 'nod', 'wiggle', 'lean'];
   var hoverTimer = 0;
   var hideTimer = 0;
   var reactionTimer = 0;
@@ -3482,7 +3903,7 @@ body,:root{transition:background-color .22s ease,color .22s ease}
     var language = languagePicker ? languagePicker.value : 'en';
     return copy[language] || copy.en;
   }
-  function setPose(pose, retrigger) {
+  function setPose(pose, retrigger, gesture) {
     if (!poses[pose]) return;
     if (art.dataset.pose !== pose) {
       art.dataset.pose = pose;
@@ -3490,6 +3911,7 @@ body,:root{transition:background-color .22s ease,color .22s ease}
     } else if (!retrigger) {
       return;
     }
+    toggle.dataset.gesture = gesture || 'bounce';
     toggle.classList.remove('is-reacting');
     window.clearTimeout(reactionTimer);
     void toggle.offsetWidth;
@@ -3498,16 +3920,32 @@ body,:root{transition:background-color .22s ease,color .22s ease}
       toggle.classList.remove('is-reacting');
     }, 500);
   }
+  function localizedMessage(localized) {
+    var lines = localized[activeMessage];
+    var line = Array.isArray(lines) ? lines[activeLineIndex % lines.length] : lines;
+    return line.replace('{topic}', activeTopic);
+  }
   function setMessage(key, topic) {
     activeMessage = key;
     activeTopic = topic || '';
-    message.textContent = strings()[key].replace('{topic}', activeTopic);
+    var lines = strings()[key];
+    var count = dialogueCounts[key] || 0;
+    activeLineIndex = count % lines.length;
+    dialogueCounts[key] = count + 1;
+    message.textContent = localizedMessage(strings());
     bubble.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
     window.clearTimeout(hideTimer);
     if (!pinned) {
       hideTimer = window.setTimeout(hideMessage, 3200);
     }
+  }
+  function cyclePose(key, choices) {
+    var poseIndex = poseCounts[key] || 0;
+    var gestureIndex = gestureCounts[key] || 0;
+    poseCounts[key] = poseIndex + 1;
+    gestureCounts[key] = gestureIndex + 1;
+    setPose(choices[poseIndex % choices.length], true, gestures[gestureIndex % gestures.length]);
   }
   function hideMessage() {
     if (pinned) return;
@@ -3525,36 +3963,38 @@ body,:root{transition:background-color .22s ease,color .22s ease}
     return value.length > 38 ? value.slice(0, 35) + '…' : value;
   }
   function reactTo(target, clicked) {
+    var key;
+    var choices;
     if (target.matches('.shot')) {
-      setPose('happy', true);
-      setMessage('screen');
+      key = 'screen';
+      choices = clicked ? ['happy', 'confident', 'surprised'] : ['happy', 'curious', 'confident'];
     } else if (target.matches('.plan-card')) {
-      setPose(clicked ? 'happy' : 'surprised', true);
-      setMessage('plans');
+      key = 'plans';
+      choices = clicked ? ['happy', 'confident', 'wave'] : ['surprised', 'confident', 'curious'];
     } else {
-      setPose(clicked ? 'wave' : 'curious', true);
-      setMessage('card', topicFor(target));
+      key = 'card';
+      choices = clicked ? ['wave', 'happy', 'confident', 'curious'] : ['curious', 'surprised', 'confident', 'happy'];
     }
+    cyclePose(key, choices);
+    setMessage(key, key === 'card' ? topicFor(target) : '');
   }
   function updateLanguage() {
     var localized = strings();
-    toggle.setAttribute('aria-label', localized.button);
+    toggle.setAttribute('aria-label', pinned ? localized.continue : localized.button);
     close.setAttribute('aria-label', localized.close);
-    if (!bubble.hidden) message.textContent = localized[activeMessage].replace('{topic}', activeTopic);
+    if (!bubble.hidden) message.textContent = localizedMessage(localized);
   }
 
   updateLanguage();
   toggle.addEventListener('click', function () {
-    pinned = !pinned;
-    if (pinned) {
-      setPose('wave', true);
-      setMessage('welcome');
-    } else {
-      hideMessage();
-    }
+    pinned = true;
+    toggle.setAttribute('aria-label', strings().continue);
+    cyclePose('welcome', ['wave', 'confident', 'curious', 'happy', 'surprised']);
+    setMessage('welcome');
   });
   close.addEventListener('click', function () {
     pinned = false;
+    toggle.setAttribute('aria-label', strings().button);
     hideMessage();
   });
   document.addEventListener('pointermove', function (event) {
@@ -3597,6 +4037,694 @@ body,:root{transition:background-color .22s ease,color .22s ease}
     if (target) reactTo(target, true);
   });
   if (languagePicker) languagePicker.addEventListener('change', updateLanguage);
+})();
+</script>
+<script>
+(function () {
+  var languagePicker = document.getElementById('siteLanguage');
+  var journeyCopy = {
+    mix: {
+      guideName: 'PesaBuddy · guide wako',
+      journeyStart: 'Fuata story ya doh page moja baada ya ingine →',
+      shatterKicker: 'HII “KESHO” IMEJIREPEAT',
+      shatterTitle: 'KSh 2,000 · wiki tatu baadaye',
+      shatterBody: 'Hatuwezi kulazimisha mtu alipe. Lakini tunaweza kuweka kiasi, tarehe na follow-up wazi.',
+      problem: {
+        quote: '“Biashara ilikuwa busy. Mbona till iko empty?”',
+        intro: 'Boda ilikuwa road tangu asubuhi, lakini mafuta na repairs zikachukua zao. Salary ikiingia, fees ziko mlangoni. Doh ilienda mahali—na bills zingine bado zinasubiri.',
+        pain: [
+          { title: 'Doh yako imeenda tour', body: 'M-Pesa, cash, bank, till sales na side gigs huacha clues kila mahali. Unafuatilia wiki yote kama detective wa bure.', tag: 'Case file: doh yako.' },
+          { title: 'Balance tayari iko na dibs', body: 'App inaonyesha KSh 5,000, lakini rent, fuel, stock, fees na home tayari zinangoja share yao. Balance haisemi nini iko free.', tag: 'Ona kilicho free kweli.' },
+          { title: 'Income yako iko na calendar yake', body: 'Kazi ya casual, commission na biashara haziingizi doh same date kila mwezi. Bills, meanwhile, ziko punctual.', tag: 'Panga na income unapata.' },
+          { title: '“Mia tu” imeform committee', body: 'Fare, airtime na snacks ni kidogo moja moja. Jumla ya wiki ndio inaleta evidence.', tag: 'Small spends pia zina receipt.' },
+          { title: 'Shop na home zinashare pocket', body: 'Till ya leo inanunua stock ya kesho, halafu home inahitaji pesa. Biashara ilipata profit ama pesa imezunguka tu?', tag: 'Tenganisha shop na home.' },
+          { title: '“Kesho” imechukua lease ndefu', body: 'Customer atalipa baadaye, rafiki anakudai, ama ulipata deni ya stock. Andika kiasi na tarehe—memory si debt collector.', tag: 'Weka “kesho” kwa record.' },
+          { title: 'Mwezi ujao umeshatuma invoice', body: 'Fees, uniform, repairs, rent na stock zinakuja. Ukijua mapema, una nafasi ya kupanga.', tag: 'Future yako inahitaji warning.' },
+          { title: 'Maisha yako si template', body: 'Teacher, mama mboga, boda rider, student na duka owner wana money life tofauti. Budget moja haiwezi fit kila mtu.', tag: 'Anza na life yako.' },
+          { title: 'Kurebuild wiki iliyopita ni job ingine', body: 'Receipt ilikuwa gani? Nani alituma pesa? Jumanne gani? Record moja inakuokoa detective work ya lunch yako.', tag: 'Guesswork kidogo. Life zaidi.' }
+        ]
+      },
+      step1Label: '01 / 05 · Follow the money trail',
+      guide1: 'Tutafuata trail pamoja—hakuna blame, ni clues tu. Ready?',
+      hookKicker: 'Swali moja kabla tuendelee',
+      hookTitle: 'Umewahi kumkopesha mtu, ukaandika tarehe, halafu bado ukasikia “kesho”?',
+      hookBody: 'Hiyo si failure yako ya kupanga pesa. Ni chase ya kawaida inayoweza kuingia na kesho pia.',
+      next1: 'Ndio, hiyo “kesho” naijua. Nionyeshe siku yenyewe.',
+      step2Label: '02 / 05 · The day-to-day',
+      guide2: 'Tupitie siku ya kawaida. Plot yake inafahamika sana.',
+      dayEyebrow: 'HOW IT SHOWS UP',
+      dayTitle: 'Si shida moja kubwa.<br>Ni <span class="accent">Tuesday.</span>',
+      dayIntro: 'Pressure ya pesa huja kama moments ndogo za kawaida: promise ya kulipa, stock ya kurestock, bill inafika kabla ya payment.',
+      loanMoment1: 'DAY 01 · KSh 2,000 lent',
+      loanMoment2: '“KESHO,” THEY SAID',
+      loanMoment3: '3 WEEKS · STILL CHASING',
+      loanTitle: '“Kesho” ime-move tena',
+      loanBody: 'Ulimkopesha KSh 2,000, mkakubaliana date, sasa unascroll chats kukumbuka aliahidi nini. Record hukusaidia kuweka facts; haiwezi kumfanya mtu alipe.',
+      shopTitle: 'Till na home ziko kwa pocket moja',
+      shopBody: 'Sale inalipia shopping, lakini stock ya kesho bado inahitaji pesa. Biashara na home zikimix, ni ngumu kujua biashara inafanya aje kweli.',
+      billsTitle: 'Bills hufika kabla ya income',
+      billsBody: 'Rent, fees na stock zina dates. Customer ama casual job inaweza chelewa. Una-plan calendar ambayo side moja tu ndio inafollow.',
+      dayQuote: 'Stress si “pesa haitoshi” pekee. Ni kukumbuka kila promise, date na shilingi wakati mmoja.',
+      note2: 'Kuna sababu hii puzzle ya pesa huendelea kurudi.',
+      back1: '← Rudi kwa trail',
+      next2: 'Nini hufanya iwe ngumu kila mara? →',
+      step3Label: '03 / 05 · What’s underneath',
+      guide3: 'Plot twist: hii si weakness yako. Pesa na records zimezagaa.',
+      whyEyebrow: 'WHY IT KEEPS REPEATING',
+      whyTitle: 'Life yako si spreadsheet.<br>Pesa inahitaji <span class="accent">clear trail.</span>',
+      whyIntro: 'Income tofauti, responsibilities za pamoja na pesa sehemu tofauti hufanya “budget better tu” isiwe jibu kamili. Picha haiko clear—si kwamba hujaribu.',
+      mapMpesa: 'M-Pesa',
+      mapCash: 'Cash',
+      mapShop: 'Biashara',
+      mapBills: 'Bills',
+      mapLedger: 'One clear view',
+      recordsTitle: 'Evidence imezagaa',
+      recordsBody: 'M-Pesa messages, cash, bank, till sales na note kwa simu haziungani zenyewe kuwa record moja ya kuamini.',
+      balanceTitle: 'Balance huficha commitments',
+      balanceBody: 'Number kwa screen inaweza kuwa na rent, fees, stock ama debt tayari. Balance moja haionyeshi pesa iko free kutumia.',
+      timingTitle: 'Income yako iko na rhythm yake',
+      timingBody: 'Kazi za siku, biashara na customer payments zinaweza kubadilika. Bills bado zina dates. Plan inafaa iweke space kwa zote.',
+      note3: 'Sasa ni nini inaweza kufanya next decision iwe clear?',
+      back2: '← Rudi kwa daily life',
+      next3: 'Tueleze nini inaweza kusaidia →',
+      step4Label: '04 / 05 · What would help',
+      guide4: 'Tuombe tools za maana, si magic. Hakuna app itafanya “kesho” itimize promise.',
+      whatEyebrow: 'A BETTER KIND OF HELP',
+      whatTitle: 'Si lecture ingine.<br>Ni <span class="accent">next step iliyo clear.</span>',
+      whatIntro: 'Tool ya pesa inafaa kuonyesha kilifanyika, kilicho committed na choices ulizo nazo—bila kupretend inaendesha life yako.',
+      principleHint: 'Tap each step to unpack it.',
+      principleCapture: '01 / CAPTURE',
+      principleSee: '02 / SEE',
+      principleTrack: '03 / TRACK',
+      principlePlan: '04 / PLAN',
+      captureTitle: 'Leta evidence pamoja',
+      captureBody: 'Collect transactions unachagua kuimport, halafu review suggestions kabla ziongezwe kwa records.',
+      commitTitle: 'Tenganisha balance na commitments',
+      commitBody: 'Bills, budgets na costs zijazo zionekane kando ya balance—“available” iwe zaidi ya number moja.',
+      debtTitle: 'Andika nani anadaiwa nini',
+      debtBody: 'Weka amounts, dates na payment history wazi. Record husaidia kufuatilia; haiwezi ku-guarantee mtu atalipa.',
+      rhythmTitle: 'Plan na timing ya real life',
+      rhythmBody: 'Weka space kwa income inayobadilika na priorities za kila siku, hata network ikiwa off.',
+      note4: 'Sasa tuone PesaPlanner inahandle hizi needs aje.',
+      back3: '← Rudi kwa what’s underneath',
+      next4: 'Nionyeshe PesaPlanner →',
+      back4: '← Rudi kwa nini ingesaidia',
+      step5Label: '05 / 05 · How PesaPlanner helps',
+      guide5: 'PesaPlanner inakusaidia kuweka trail wazi. Haitafanya mdaiwa alipe, lakini inaweza kusaidia usisahau kilifanyika.',
+      watchDemo: 'Watch the walkthrough',
+      seePlans: 'Explore plans',
+      solution: {
+        detail: 'Angalia doh imeingia kiasi gani, bills gani iko na dibs, na nini inaweza baki. Records zako hubaki kwa device hata net ikienda break.',
+        questions: [
+          { title: 'Nani alituma pesa—na till hiyo ni ya nani?', answer: 'Scan M-Pesa messages zinazowork au import statement. Check kila transaction suggestion kabla uisave.' },
+          { title: 'Pesa za “kidogo tu” zilienda wapi?', answer: 'Panga spend kwa category na compare time. Snack moja si issue; total ya wiki ndio story.' },
+          { title: 'Nini iko na dibs tayari?', answer: 'Track bills, recurring costs na deni ili rent, fees na “kesho” zionekane kabla shilling itumike mara mbili.' },
+          { title: 'Naweza kumudu nini next?', answer: 'Safe-to-spend estimate huangalia balances, commitments na pace ya spend uliorecord. Si bank balance au permission.' }
+        ],
+        disclaimer: 'PesaPlanner si benki, mkopeshaji wala mbadala wa M-Pesa. Ni ya money plot ya Kenya: salary, M-Pesa messages, stock ya biashara, matatu fare, rent, fees, HELB, bills za home, income tofauti na deni ya “kesho.” Records na choices zako ni zako.',
+        slogan: '“Nitajipanga” ni speech poa. Tupe evidence ya kui-support.'
+      }
+    },
+    en: {
+      guideName: 'PesaBuddy · your guide',
+      journeyStart: 'Take the money story one page at a time →',
+      shatterKicker: 'THAT “KESHO” AGAIN',
+      shatterTitle: 'KSh 2,000 · three weeks later',
+      shatterBody: 'We can’t force anyone to repay. We can keep the amount, dates and follow-ups clear.',
+      problem: {
+        quote: '“Biashara was busy. Why is the till empty?”',
+        intro: 'The boda was on the road since dawn, but fuel and repairs got paid first. When salary landed, school fees were waiting. The money went somewhere—and other expenses are still waiting.',
+        pain: [
+          { title: 'Your money has gone on a tour', body: 'M-Pesa, cash, bank, till sales and side gigs leave clues everywhere. Reconstructing the week becomes unpaid detective work.', tag: 'Case file: your own money.' },
+          { title: 'That balance is already booked', body: 'The app says KSh 5,000, but rent, fuel, stock, fees and home have reserved their shares. The balance will not say what is free.', tag: 'See what is actually free.' },
+          { title: 'Income has its own calendar', body: 'Casual work, commission and business income do not always arrive on the same date. Bills, somehow, stay punctual.', tag: 'Plan for the money you get.' },
+          { title: '“Just a hundred” formed a committee', body: 'Fare, airtime and snacks look small one at a time. Add the week together and the total has a story.', tag: 'Small spends leave receipts too.' },
+          { title: 'The shop and home share one pocket', body: 'Today’s till money buys tomorrow’s stock, then home needs money too. It is hard to tell whether business made a profit or moved cash around.', tag: 'Separate biashara and home.' },
+          { title: '“Kesho” has moved in', body: 'A customer will pay later, a friend owes you, or stock was bought on credit. Write down the amount and date; memory is not a debt collector.', tag: 'Give “kesho” a paper trail.' },
+          { title: 'Next month has sent the invoice', body: 'Fees, uniforms, repairs, rent and stock are coming. Knowing early gives you room to plan.', tag: 'Future you deserves a warning.' },
+          { title: 'Your life did not come with a template', body: 'A teacher, mama mboga, boda rider, student and shop owner have different money lives. One budget cannot fit everyone.', tag: 'Start with your kind of life.' },
+          { title: 'Rebuilding last week is a second job', body: 'Which receipt was that? Who sent the money? Which Tuesday? One record means less detective work about your own lunch.', tag: 'Less guesswork. More life.' }
+        ]
+      },
+      step1Label: '01 / 05 · Follow the money trail',
+      guide1: 'We’ll follow the trail together: no blame, just clues. Ready?',
+      hookKicker: 'One question before we move on',
+      hookTitle: 'Ever lent someone money, tracked the date yourself, and still heard “kesho”?',
+      hookBody: 'That is not a budgeting failure. It is an everyday money chase that can follow you into tomorrow.',
+      next1: 'Yes, I know that “kesho.” Show me the day-to-day.',
+      step2Label: '02 / 05 · The day-to-day',
+      guide2: 'Let’s walk through an ordinary day. The plot is annoyingly familiar.',
+      dayEyebrow: 'HOW IT SHOWS UP',
+      dayTitle: 'It’s not one big problem.<br>It’s <span class="accent">Tuesday.</span>',
+      dayIntro: 'Money pressure often arrives as small, ordinary moments that pile up: a promise to repay, stock to replace, a bill due before the next payment.',
+      loanMoment1: 'DAY 01 · KSh 2,000 lent',
+      loanMoment2: '“KESHO,” THEY SAID',
+      loanMoment3: '3 WEEKS · STILL CHASING',
+      loanTitle: '“Kesho” has moved again',
+      loanBody: 'You lent KSh 2,000, agreed on a date, and now you’re searching chats to remember what was promised. A record helps you keep the facts; it can’t make someone repay.',
+      shopTitle: 'The till and home share a pocket',
+      shopBody: 'A sale covers groceries; tomorrow’s stock still needs paying for. If business and household money blur together, it’s hard to tell how the biashara is really doing.',
+      billsTitle: 'Bills arrive before income does',
+      billsBody: 'Rent, fees and stock have dates. A customer payment or casual job may not. You’re planning around a calendar that only one side follows.',
+      dayQuote: 'The stress isn’t only “not enough.” It’s having to remember every promise, date and shilling at once.',
+      note2: 'There’s a reason the same money puzzle keeps returning.',
+      back1: '← Back to the trail',
+      next2: 'What keeps making it hard? →',
+      step3Label: '03 / 05 · What’s underneath',
+      guide3: 'Quick plot twist: this isn’t a character flaw. The pieces are scattered.',
+      whyEyebrow: 'WHY IT KEEPS REPEATING',
+      whyTitle: 'Your life is not a spreadsheet.<br>Your money still needs a <span class="accent">clear trail.</span>',
+      whyIntro: 'Different income, shared responsibilities and money in different places make “just budget better” an incomplete answer. The problem is the missing picture, not a lack of effort.',
+      mapMpesa: 'M-Pesa',
+      mapCash: 'Cash',
+      mapShop: 'Business',
+      mapBills: 'Bills',
+      mapLedger: 'One clear view',
+      recordsTitle: 'The evidence is scattered',
+      recordsBody: 'M-Pesa messages, cash, a bank account, till sales and a note in your phone don’t automatically become one trustworthy record.',
+      balanceTitle: 'A balance hides commitments',
+      balanceBody: 'The number on screen can include rent, fees, stock or debt you already owe. One balance can’t explain what is actually free to use.',
+      timingTitle: 'Your income has its own rhythm',
+      timingBody: 'Casual work, biashara and customer payments can be uneven. Fixed bills keep their dates anyway. A plan must make room for both.',
+      note3: 'So what would make the next decision feel clearer?',
+      back2: '← Back to daily life',
+      next3: 'Let’s define what would help →',
+      step4Label: '04 / 05 · What would help',
+      guide4: 'Let’s ask for useful tools, not magic. Nobody can make “kesho” keep a promise.',
+      whatEyebrow: 'A BETTER KIND OF HELP',
+      whatTitle: 'Not another lecture.<br>A <span class="accent">clearer next step.</span>',
+      whatIntro: 'A useful money tool should help you see what happened, what’s already spoken for and what choices are in front of you—without pretending to control your life.',
+      principleHint: 'Tap each step to unpack it.',
+      principleCapture: '01 / CAPTURE',
+      principleSee: '02 / SEE',
+      principleTrack: '03 / TRACK',
+      principlePlan: '04 / PLAN',
+      captureTitle: 'Bring the evidence together',
+      captureBody: 'Collect transactions you choose to import, then review suggestions before they enter your records.',
+      commitTitle: 'Separate balance from commitments',
+      commitBody: 'Make bills, budgets and upcoming costs visible beside your balance, so “available” means more than one number.',
+      debtTitle: 'Write down who owes what',
+      debtBody: 'Keep amounts, dates and payment history in view. A record helps you follow up; it can’t guarantee someone will pay.',
+      rhythmTitle: 'Plan around real-life timing',
+      rhythmBody: 'Make room for changing income and everyday priorities, with records available even when the network is not.',
+      note4: 'Now let’s see how PesaPlanner approaches those needs.',
+      back3: '← Back to what’s underneath',
+      next4: 'Show me PesaPlanner →',
+      back4: '← Back to what would help',
+      step5Label: '05 / 05 · How PesaPlanner helps',
+      guide5: 'Here’s how PesaPlanner helps you keep the trail. It won’t make a debtor pay, but it can help you remember what happened.',
+      watchDemo: 'See the walkthrough',
+      seePlans: 'Explore plans',
+      solution: {
+        detail: 'See what came in, what already has dibs and what might be left. Your records stay on your device, even when the network takes a break.',
+        questions: [
+          { title: 'Who sent money—and which till was that?', answer: 'Scan supported M-Pesa messages or import a statement. Review each suggested transaction before saving it.' },
+          { title: 'Where did the small spends go?', answer: 'Categorise spending and compare periods. Each snack looks small; the weekly total tells the full story.' },
+          { title: 'What has already called dibs?', answer: 'Track bills, recurring costs and debts so rent, fees and “nitakulipa kesho” are visible before you spend the same shilling twice.' },
+          { title: 'What might I actually afford next?', answer: 'Safe-to-spend guidance estimates from the balances, commitments and pace you recorded. It is not a bank balance or permission slip.' }
+        ],
+        disclaimer: 'PesaPlanner is not a bank, lender or M-Pesa replacement. It is for the Kenyan money plot: salary day, M-Pesa messages, biashara stock, matatu fare, rent, fees, HELB, household bills, uneven income and debts meant to be paid “kesho.” Your records and choices stay yours.',
+        slogan: '“Nitajipanga” is a lovely speech. Let us give it supporting evidence.'
+      }
+    },
+    sw: {
+      guideName: 'PesaBuddy · mwongozo wako',
+      journeyStart: 'Fuata safari ya pesa, ukurasa mmoja kwa wakati →',
+      shatterKicker: 'HII “KESHO” TENA',
+      shatterTitle: 'KSh 2,000 · wiki tatu baadaye',
+      shatterBody: 'Hatuwezi kumlazimisha mtu kulipa. Tunaweza kuweka kiasi, tarehe na ufuatiliaji wazi.',
+      problem: {
+        quote: '“Biashara ilikuwa na shughuli. Mbona till iko tupu?”',
+        intro: 'Boda iliendesha tangu alfajiri, lakini mafuta na matengenezo yakalipwa kwanza. Mshahara ulipoingia, karo ilikuwa inasubiri. Pesa ilienda mahali—na matumizi mengine bado yanasubiri.',
+        pain: [
+          { title: 'Pesa yako imetawanyika', body: 'M-Pesa, pesa taslimu, benki na mauzo ya till vina taarifa sehemu tofauti. Kuunganisha wiki nzima kunakuwa kazi ya bure.', tag: 'Kesi: pesa yako mwenyewe.' },
+          { title: 'Salio tayari limetengewa matumizi', body: 'App inaonyesha KSh 5,000, lakini kodi, mafuta, bidhaa, karo na nyumbani tayari vinahitaji sehemu. Salio halionyeshi kilicho huru.', tag: 'Ona kilicho huru kweli.' },
+          { title: 'Mapato yana ratiba yake', body: 'Kazi za muda, kamisheni na biashara hazilipi tarehe moja kila mwezi. Bili, hata hivyo, hufika kwa wakati.', tag: 'Panga kulingana na mapato.' },
+          { title: '“Mia moja tu” hujikusanya', body: 'Nauli, simu na vitafunwa huonekana vidogo kila kimoja. Jumla ya wiki huonyesha picha halisi.', tag: 'Matumizi madogo pia yana risiti.' },
+          { title: 'Duka na nyumba zinatumia mfuko mmoja', body: 'Mauzo ya leo hununua bidhaa za kesho, kisha nyumba nayo inahitaji pesa. Ni vigumu kujua biashara imepata faida au pesa imezunguka tu.', tag: 'Tenganisha biashara na nyumba.' },
+          { title: '“Kesho” imeahirishwa tena', body: 'Mteja atalipa baadaye, rafiki anakudai, au ulinunua bidhaa kwa mkopo. Andika kiasi na tarehe; kumbukumbu si mkusanyaji wa madeni.', tag: 'Weka “kesho” kwenye rekodi.' },
+          { title: 'Mwezi ujao umetuma bili', body: 'Karo, sare, matengenezo, kodi na bidhaa zinakuja. Ukijua mapema, unaweza kupanga.', tag: 'Toleo lako la baadaye linahitaji onyo.' },
+          { title: 'Maisha yako hayakuja na kiolezo', body: 'Mwalimu, mama mboga, boda, mwanafunzi na mwenye duka wana hali tofauti za pesa. Bajeti moja haiwezi kuwafaa wote.', tag: 'Anza na maisha yako.' },
+          { title: 'Kujenga upya wiki iliyopita ni kazi nyingine', body: 'Risiti gani? Nani alituma pesa? Jumanne ipi? Rekodi moja hupunguza uchunguzi kuhusu hata chakula chako cha mchana.', tag: 'Makisio kidogo. Maisha zaidi.' }
+        ]
+      },
+      step1Label: '01 / 05 · Fuatilia pesa',
+      guide1: 'Tutafuatilia pesa pamoja: hakuna lawama, ni vidokezo tu. Tuanze?',
+      hookKicker: 'Swali moja kabla tuendelee',
+      hookTitle: 'Umewahi kumkopesha mtu, ukaandika tarehe, halafu bado ukasikia “kesho”?',
+      hookBody: 'Hiyo si kushindwa kupanga bajeti. Ni changamoto ya kila siku ya kufuatilia pesa inayoweza kuendelea hadi kesho.',
+      next1: 'Ndiyo, hiyo “kesho” naijua. Nionyeshe maisha ya kila siku.',
+      step2Label: '02 / 05 · Maisha ya kila siku',
+      guide2: 'Tupitie siku ya kawaida. Hadithi hii inafahamika sana.',
+      dayEyebrow: 'INAVYOJITOKEZA',
+      dayTitle: 'Si tatizo moja kubwa.<br>Ni <span class="accent">Jumanne.</span>',
+      dayIntro: 'Shinikizo la pesa huja kwa mambo madogo ya kawaida yanayojikusanya: ahadi ya kulipa, bidhaa za kuongeza, bili inayofika kabla ya malipo.',
+      loanMoment1: 'SIKU YA 1 · KSh 2,000 imekopeshwa',
+      loanMoment2: '“KESHO,” WAKASEMA',
+      loanMoment3: 'WIKI 3 · BADO UNAFUATILIA',
+      loanTitle: '“Kesho” imeahirishwa tena',
+      loanBody: 'Ulimkopesha mtu KSh 2,000, mkakubaliana tarehe, sasa unatafuta ujumbe kukumbuka alichoahidi. Rekodi huhifadhi ukweli; haiwezi kumlazimisha mtu kulipa.',
+      shopTitle: 'Pesa ya duka na ya nyumbani iko pamoja',
+      shopBody: 'Mauzo yanalipia chakula, lakini bidhaa za kesho bado zinahitaji pesa. Pesa za biashara na za nyumbani zikichanganyika, ni vigumu kujua biashara inafanyaje.',
+      billsTitle: 'Bili hufika kabla ya mapato',
+      billsBody: 'Kodi, karo na bidhaa zina tarehe. Malipo ya mteja au kazi ya vibarua huenda yasiwe nayo. Unapanga kalenda ambayo upande mmoja tu hufuata.',
+      dayQuote: 'Msongo si “pesa haitoshi” pekee. Ni kukumbuka kila ahadi, tarehe na shilingi kwa wakati mmoja.',
+      note2: 'Kuna sababu fumbo hili la pesa huendelea kurudi.',
+      back1: '← Rudi kwenye mkondo',
+      next2: 'Nini hufanya iwe ngumu kila mara? →',
+      step3Label: '03 / 05 · Kilicho nyuma yake',
+      guide3: 'Mgeuko wa hadithi: hili si kosa lako. Taarifa zimetawanyika.',
+      whyEyebrow: 'KWA NINI HUJIRUDIA',
+      whyTitle: 'Maisha si jedwali.<br>Pesa bado inahitaji <span class="accent">mkondo ulio wazi.</span>',
+      whyIntro: 'Mapato tofauti, majukumu ya pamoja na pesa sehemu mbalimbali hufanya “panga bajeti vizuri tu” isiwe jibu kamili. Kinachokosekana ni picha nzima, si juhudi.',
+      mapMpesa: 'M-Pesa',
+      mapCash: 'Pesa taslimu',
+      mapShop: 'Biashara',
+      mapBills: 'Bili',
+      mapLedger: 'Picha moja iliyo wazi',
+      recordsTitle: 'Taarifa zimetawanyika',
+      recordsBody: 'Ujumbe wa M-Pesa, pesa taslimu, benki, mauzo ya till na dokezo la simu haziungani zenyewe kuwa rekodi moja ya kuaminika.',
+      balanceTitle: 'Salio huficha matumizi yaliyopangwa',
+      balanceBody: 'Namba unayoona inaweza kuwa na kodi, karo, bidhaa au deni ambalo tayari linadaiwa. Salio moja halionyeshi pesa iliyo huru kutumia.',
+      timingTitle: 'Mapato yana ratiba yake',
+      timingBody: 'Kazi za vibarua, biashara na malipo ya wateja yanaweza kubadilika. Bili zisizobadilika bado zina tarehe. Mpango uzingatie yote mawili.',
+      note3: 'Basi nini kingefanya uamuzi unaofuata uwe wazi zaidi?',
+      back2: '← Rudi kwenye maisha ya kila siku',
+      next3: 'Tufafanue kinachoweza kusaidia →',
+      step4Label: '04 / 05 · Kinachoweza kusaidia',
+      guide4: 'Tuombe zana za maana, si miujiza. Hakuna programu inayoweza kuhakikisha “kesho” itatimia.',
+      whatEyebrow: 'MSAADA BORA ZAIDI',
+      whatTitle: 'Si mhadhara mwingine.<br>Ni <span class="accent">hatua inayofuata iliyo wazi.</span>',
+      whatIntro: 'Zana nzuri ya fedha inapaswa kukuonyesha kilichotokea, kilichotengewa matumizi na chaguo ulizonazo—bila kujifanya inadhibiti maisha yako.',
+      principleHint: 'Gusa kila hatua ili kuona maelezo.',
+      principleCapture: '01 / KUSANYA',
+      principleSee: '02 / ONA',
+      principleTrack: '03 / FUATILIA',
+      principlePlan: '04 / PANGA',
+      captureTitle: 'Kusanya taarifa pamoja',
+      captureBody: 'Leta miamala unayochagua kuingiza, kisha kagua mapendekezo kabla hayajaingia kwenye rekodi zako.',
+      commitTitle: 'Tenganisha salio na matumizi yaliyopangwa',
+      commitBody: 'Onyesha bili, bajeti na gharama zijazo pamoja na salio, ili “inayopatikana” iwe zaidi ya namba moja.',
+      debtTitle: 'Andika nani anadaiwa nini',
+      debtBody: 'Weka kiasi, tarehe na historia ya malipo wazi. Rekodi husaidia kufuatilia; haihakikishi mtu atalipa.',
+      rhythmTitle: 'Panga kulingana na maisha halisi',
+      rhythmBody: 'Acha nafasi kwa mapato yanayobadilika na mahitaji ya kila siku, huku rekodi zikipatikana hata bila intaneti.',
+      note4: 'Sasa tuone PesaPlanner inavyoshughulikia mahitaji hayo.',
+      back3: '← Rudi kwenye kilicho nyuma yake',
+      next4: 'Nionyeshe PesaPlanner →',
+      back4: '← Rudi kwenye kinachoweza kusaidia',
+      step5Label: '05 / 05 · Jinsi PesaPlanner husaidia',
+      guide5: 'Hivi ndivyo PesaPlanner inavyokusaidia kuweka rekodi wazi. Haitamlazimisha mdaiwa kulipa, lakini itakusaidia kukumbuka yaliyotokea.',
+      watchDemo: 'Tazama jinsi inavyofanya kazi',
+      seePlans: 'Angalia mipango',
+      solution: {
+        detail: 'Ona kilichoingia, kilichotengewa matumizi na kinachoweza kubaki. Rekodi zako hubaki kwenye kifaa chako hata mtandao ukikatika.',
+        questions: [
+          { title: 'Nani alituma pesa, na till hiyo ni ya nani?', answer: 'Changanua SMS za M-Pesa zinazotumika au leta taarifa ya miamala. Hakiki kila muamala kabla ya kuuhifadhi.' },
+          { title: 'Pesa za matumizi madogo zinaenda wapi?', answer: 'Panga matumizi kwa kategoria na linganisha vipindi. Kila kitafunwa ni kidogo; jumla ya wiki huonyesha yote.' },
+          { title: 'Ni matumizi yapi tayari yanangoja?', answer: 'Fuatilia bili, gharama za mara kwa mara na madeni ili usitumie shilingi ileile mara mbili.' },
+          { title: 'Ninaweza kumudu nini kinachofuata?', answer: 'Makadirio ya pesa salama huzingatia salio, majukumu na kasi ya matumizi uliyorekodi. Si salio la benki wala ruhusa.' }
+        ],
+        disclaimer: 'PesaPlanner si benki, mkopeshaji wala mbadala wa M-Pesa. Imeundwa kwa maisha ya pesa Kenya: siku ya mshahara, ujumbe wa M-Pesa, bidhaa za biashara, nauli ya matatu, kodi, karo, HELB, bili za nyumbani, mapato yasiyo sawa na deni la “kesho.” Rekodi na maamuzi yako ni yako.',
+        slogan: '“Nitajipanga” ni maneno mazuri. Yape ushahidi wa kuyafuata.'
+      }
+    },
+    sheng: {
+      guideName: 'PesaBuddy · guide wako',
+      journeyStart: 'Follow story ya doh, page moja baada ya ingine →',
+      shatterKicker: 'HII “KESHO” TENA',
+      shatterTitle: 'KSh 2,000 · wiki tatu baadaye',
+      shatterBody: 'Hatuwezi force mtu alipe. Lakini tunaweza kurecord kiasi, dates na follow-up clear.',
+      problem: {
+        quote: '“Biashara ilikuwa busy. Mbona till iko empty?”',
+        intro: 'Boda ilikuwa road tangu asubuhi, lakini mafuta na repairs zikachukua zao. Salary ikiingia, fees ziko mlangoni. Doh ilienda mahali—na bills zingine bado zinasubiri.',
+        pain: [
+          { title: 'Doh yako imetour', body: 'M-Pesa, cash, bank na till zinaacha clues kila mahali. Unatrace wiki yote kama detective wa bure.', tag: 'Kesi: doh yako mwenyewe.' },
+          { title: 'Balance tayari iko na dibs', body: 'App inaonyesha KSh 5,000, lakini rent, fuel, stock, fees na home tayari zinataka share yao. Balance haisemi nini iko free.', tag: 'Ona iliyo free kweli.' },
+          { title: 'Income yako iko na calendar yake', body: 'Casual work, commission na biashara haziingizi doh same date kila mwezi. Bills, ajabu, ziko punctual.', tag: 'Plan na income unapata.' },
+          { title: '“Mia tu” imeunda kamati', body: 'Fare, airtime na snacks huonekana kidogo moja moja. Jumla ya wiki ndio inaonyesha story yote.', tag: 'Small spends pia zina receipt.' },
+          { title: 'Shop na home zinashare pocket', body: 'Till ya leo inalipia stock ya kesho, halafu home inahitaji pesa. Biashara ilifanya profit ama doh imezunguka tu?', tag: 'Tenganisha shop na home.' },
+          { title: '“Kesho” imechukua staycation', body: 'Customer atalipa baadaye, rafiki anakudai, ama stock ilinunuliwa na deni. Andika kiasi na date—memory si debt collector.', tag: 'Weka “kesho” kwa record.' },
+          { title: 'Mwezi ujao umeshatuma bill', body: 'Fees, uniform, repairs, rent na stock zinakuja. Ukijua mapema, una time ya kupanga.', tag: 'Future yako inahitaji warning.' },
+          { title: 'Life yako haikuja na template', body: 'Teacher, mama mboga, boda, student na duka owner wako na money lives tofauti. Budget moja haiwezi fit wote.', tag: 'Anza na life yako.' },
+          { title: 'Kurebuild last week ni job ingine', body: 'Receipt ilikuwa gani? Nani alituma doh? Tuesday gani? Record moja inapunguza detective work ya lunch yako.', tag: 'Guesswork kidogo. Life zaidi.' }
+        ]
+      },
+      step1Label: '01 / 05 · Fuatilia doh',
+      guide1: 'Tutatrace doh pamoja: hakuna blame, ni clues tu. Tuanze?',
+      hookKicker: 'Swali moja kabla tuendelee',
+      hookTitle: 'Umemkopesha mtu, ukaandika date, halafu bado unasikia “kesho”?',
+      hookBody: 'Hiyo si wewe kukosea kupanga. Hii chase ya doh huingia hadi siku inayofuata.',
+      next1: 'Eeh, hiyo “kesho” najua. Nionyeshe daily life.',
+      step2Label: '02 / 05 · Daily life',
+      guide2: 'Tupitie siku ya kawaida. Plot hii ni familiar sana.',
+      dayEyebrow: 'HIVI NDIVYO HUJITOKEZA',
+      dayTitle: 'Si shida moja kubwa.<br>Ni <span class="accent">Tuesday.</span>',
+      dayIntro: 'Pressure ya doh huja na vitu vidogo vinajipanga: promise ya kulipa, stock kurestock, bill inafika kabla ya payment.',
+      loanMoment1: 'SIKU YA 1 · KSh 2,000 ilikopeshwa',
+      loanMoment2: '“KESHO,” WAKASEMA',
+      loanMoment3: 'WIKI 3 · BADO UNAFOLLOW UP',
+      loanTitle: '“Kesho” ime-move tena',
+      loanBody: 'Ulimlend mtu KSh 2,000, mkaagree date, sasa unasearch chats kukumbuka aliahidi nini. Record huweka facts; haiwezi kumforce alipe.',
+      shopTitle: 'Till na home ziko kwa pocket moja',
+      shopBody: 'Sale inalipia shopping, lakini stock ya kesho bado inahitaji doh. Biashara na home zikimix, hujui biashara inafanya aje kweli.',
+      billsTitle: 'Bills hufika kabla ya income',
+      billsBody: 'Rent, fees na stock ziko na dates. Customer ama casual job inaweza chelewa. Una-plan calendar ambayo side moja tu ndio inafollow.',
+      dayQuote: 'Stress si “doh haitoshi” pekee. Ni kuhold kila promise, date na shilling kwa kichwa.',
+      note2: 'Kuna reason hii money puzzle huendelea kurudi.',
+      back1: '← Rudi kwa trail',
+      next2: 'Nini hufanya ikuwe ngumu? →',
+      step3Label: '03 / 05 · Kilicho chini yake',
+      guide3: 'Plot twist: si weakness yako. Records zimezagaa.',
+      whyEyebrow: 'MBONA HUJIRUDIA',
+      whyTitle: 'Life si spreadsheet.<br>Doh bado inahitaji <span class="accent">clear trail.</span>',
+      whyIntro: 'Income tofauti, responsibilities za pamoja na doh iko places tofauti hufanya “budget better tu” isiwe full answer. Kinakosekana ni clear picture, sio effort.',
+      mapMpesa: 'M-Pesa',
+      mapCash: 'Cash',
+      mapShop: 'Biashara',
+      mapBills: 'Bills',
+      mapLedger: 'Picha moja clear',
+      recordsTitle: 'Evidence imezagaa',
+      recordsBody: 'M-Pesa messages, cash, bank, till sales na note kwa simu haziungani zenyewe kuwa record moja ya kutrust.',
+      balanceTitle: 'Balance huficha commitments',
+      balanceBody: 'Number kwa screen inaweza kuwa na rent, fees, stock ama debt unadaiwa tayari. Balance moja haionyeshi doh iko free kutumia.',
+      timingTitle: 'Income yako iko na rhythm yake',
+      timingBody: 'Kazi za siku, biashara na customer payments zinaweza badilika. Fixed bills bado ziko na dates. Plan iache space kwa zote.',
+      note3: 'Nini inaweza kufanya next decision ikuwe clear?',
+      back2: '← Rudi kwa daily life',
+      next3: 'Tuseme nini inaweza help →',
+      step4Label: '04 / 05 · Nini inaweza help',
+      guide4: 'Tuombe tools za maana, si magic. Hakuna app inamake “kesho” itimize promise.',
+      whatEyebrow: 'HELP INAFAA IWE HIVI',
+      whatTitle: 'Si lecture ingine.<br>Ni <span class="accent">next step iliyo clear.</span>',
+      whatIntro: 'Money tool inafaa kuonyesha kilifanyika, kilicommitiwa na choices ziko mbele yako—bila kupretend ina-control life yako.',
+      principleHint: 'Tap kila hatua uone details.',
+      principleCapture: '01 / CAPTURE',
+      principleSee: '02 / SEE',
+      principleTrack: '03 / TRACK',
+      principlePlan: '04 / PLAN',
+      captureTitle: 'Bring evidence pamoja',
+      captureBody: 'Import transactions unachagua, halafu review suggestions kabla ziingie kwa records.',
+      commitTitle: 'Tenganisha balance na commitments',
+      commitBody: 'Bills, budgets na upcoming costs zionekane na balance, ili “available” ikuwe zaidi ya number moja.',
+      debtTitle: 'Write down nani anadaiwa nini',
+      debtBody: 'Weka amounts, dates na payment history wazi. Record inasaidia kufollow up; hai-guarantee mtu atalipa.',
+      rhythmTitle: 'Plan na timing ya real life',
+      rhythmBody: 'Weka space kwa income inachange na daily priorities, records zikiwa available hata net ikiwa down.',
+      note4: 'Sasa tuone PesaPlanner inadeal na hizi needs aje.',
+      back3: '← Rudi kwa kilicho chini yake',
+      next4: 'Nionyeshe PesaPlanner →',
+      back4: '← Rudi kwa venye inaweza saidia',
+      step5Label: '05 / 05 · PesaPlanner inasaidia aje',
+      guide5: 'PesaPlanner inakusaidia kuweka trail clear. Haitafanya mtu alipe, lakini itakusaidia kukumbuka kilifanyika.',
+      watchDemo: 'Watch the walkthrough',
+      seePlans: 'Check plans',
+      solution: {
+        detail: 'Angalia doh iliingia kiasi gani, bills gani iko na dibs, na nini inaweza baki. Records zako hubaki kwa device hata net ikibreak.',
+        questions: [
+          { title: 'Nani alituma doh—na till ilikuwa ya nani?', answer: 'Scan messages za M-Pesa zinazowork au import statement. Check transaction suggestion kabla ui-save.' },
+          { title: 'Doh ya “kidogo tu” ilienda wapi?', answer: 'Panga spend kwa category na compare time. Snack moja ni poa; total ya wiki ndio story.' },
+          { title: 'Nini iko na dibs tayari?', answer: 'Track bills, recurring costs na madeni ili usispend shilling ileile mara mbili.' },
+          { title: 'Naweza afford nini next?', answer: 'Safe-to-spend ni estimate ya balances, commitments na pace ya spend uliorecord—si bank balance wala ruhusa.' }
+        ],
+        disclaimer: 'PesaPlanner si bank, lender wala M-Pesa replacement. Ni ya money life ya Kenya: salary day, M-Pesa messages, stock ya biashara, matatu fare, rent, fees, HELB, bills za home, income uneven na deni ya “kesho.” Records na choices zako ni zako.',
+        slogan: '“Nitajipanga” ni speech poa. Ipe evidence ya kuisupport.'
+      }
+    },
+    fr: {
+      guideName: 'PesaBuddy · votre guide',
+      journeyStart: 'Suivez l’histoire de l’argent, une page à la fois →',
+      shatterKicker: 'ENCORE CE « KESHO »',
+      shatterTitle: '2 000 KSh · trois semaines plus tard',
+      shatterBody: 'On ne peut forcer personne à rembourser. Mais on peut garder les montants, dates et relances bien visibles.',
+      problem: {
+        quote: '« Les ventes allaient bien. Pourquoi la caisse est-elle vide ? »',
+        intro: 'Le boda roulait depuis l’aube, mais le carburant et les réparations ont été payés d’abord. À l’arrivée du salaire, les frais scolaires attendaient. L’argent est parti quelque part, et d’autres dépenses attendent encore.',
+        pain: [
+          { title: 'Votre argent part en tournée', body: 'M-Pesa, espèces, banque et ventes de caisse laissent des traces partout. Reconstituer la semaine devient un travail de détective non rémunéré.', tag: 'Dossier : votre propre argent.' },
+          { title: 'Votre solde est déjà réservé', body: 'L’écran affiche 5 000 KSh, mais loyer, carburant, stock, frais et foyer réclament déjà leur part. Le solde ne dit pas ce qui est disponible.', tag: 'Voyez ce qui reste vraiment.' },
+          { title: 'Vos revenus ont leur calendrier', body: 'Travail ponctuel, commissions et commerce ne paient pas toujours le même jour. Les factures, elles, restent ponctuelles.', tag: 'Planifiez avec vos revenus réels.' },
+          { title: '« Juste cent shillings » fait comité', body: 'Transport, téléphone et collations semblent modestes chacun de leur côté. Le total de la semaine raconte autre chose.', tag: 'Les petites dépenses laissent des traces.' },
+          { title: 'La boutique et le foyer partagent la poche', body: 'La caisse du jour paie le stock de demain, puis le foyer a aussi besoin d’argent. Difficile de savoir si le commerce gagne ou déplace les fonds.', tag: 'Séparez commerce et foyer.' },
+          { title: '« Kesho » s’éternise', body: 'Un client paiera plus tard, un proche vous doit de l’argent, ou le stock a été acheté à crédit. Notez le montant et la date : la mémoire ne recouvre pas les dettes.', tag: 'Gardez une trace du « kesho ».' },
+          { title: 'Le mois prochain a déjà envoyé la facture', body: 'Frais scolaires, uniformes, réparations, loyer et stock approchent. Le savoir tôt laisse le temps de prévoir.', tag: 'Votre futur mérite un avertissement.' },
+          { title: 'Votre vie n’a pas de modèle tout fait', body: 'Enseignant, mama mboga, boda, étudiant et commerçant ont des réalités différentes. Un seul budget ne peut pas convenir à tout le monde.', tag: 'Partez de votre réalité.' },
+          { title: 'Reconstituer la semaine passée est un second travail', body: 'Quel reçu ? Qui a envoyé l’argent ? Quel mardi ? Un registre unique évite d’enquêter même sur votre déjeuner.', tag: 'Moins de suppositions. Plus de vie.' }
+        ]
+      },
+      step1Label: '01 / 05 · Suivre la piste de l’argent',
+      guide1: 'Suivons la piste ensemble : sans jugement, juste des indices. On y va ?',
+      hookKicker: 'Une question avant de continuer',
+      hookTitle: 'Avez-vous déjà prêté de l’argent, noté la date, puis encore entendu « kesho » ?',
+      hookBody: 'Ce n’est pas un échec de budget. C’est une course quotidienne après l’argent qui peut vous suivre jusqu’au lendemain.',
+      next1: 'Oui, ce « kesho », je connais. Montrez-moi le quotidien.',
+      step2Label: '02 / 05 · Le quotidien',
+      guide2: 'Parcourons une journée ordinaire. Le scénario est malheureusement familier.',
+      dayEyebrow: 'COMMENT CELA SE MANIFESTE',
+      dayTitle: 'Ce n’est pas un gros problème.<br>C’est <span class="accent">mardi.</span>',
+      dayIntro: 'La pression financière arrive souvent par de petits moments ordinaires qui s’accumulent : une promesse de remboursement, du stock à renouveler, une facture avant le prochain paiement.',
+      loanMoment1: 'JOUR 01 · 2 000 KSh prêtés',
+      loanMoment2: '« KESHO », A-T-IL DIT',
+      loanMoment3: '3 SEMAINES · TOUJOURS EN RELANCE',
+      loanTitle: '« Kesho » est encore reporté',
+      loanBody: 'Vous avez prêté 2 000 KSh, fixé une date, et vous cherchez maintenant dans vos messages ce qui avait été promis. Une trace garde les faits ; elle ne peut pas forcer le remboursement.',
+      shopTitle: 'La caisse et la maison partagent la même poche',
+      shopBody: 'Une vente paie les courses, mais le stock de demain reste à financer. Quand argent du commerce et du foyer se mélange, difficile de savoir comment va vraiment l’activité.',
+      billsTitle: 'Les factures arrivent avant les revenus',
+      billsBody: 'Loyer, frais scolaires et stock ont une date. Un client ou un travail ponctuel, pas toujours. Vous planifiez avec un calendrier qu’un seul côté respecte.',
+      dayQuote: 'Le stress ne vient pas seulement du manque d’argent. Il faut se souvenir de chaque promesse, date et shilling à la fois.',
+      note2: 'Il y a une raison pour laquelle le même casse-tête revient.',
+      back1: '← Revenir à la piste',
+      next2: 'Pourquoi est-ce si difficile ? →',
+      step3Label: '03 / 05 · Ce qui se cache dessous',
+      guide3: 'Petit rebondissement : ce n’est pas un défaut personnel. Les éléments sont dispersés.',
+      whyEyebrow: 'POURQUOI CELA SE RÉPÈTE',
+      whyTitle: 'La vie n’est pas un tableur.<br>Il faut quand même une <span class="accent">piste claire.</span>',
+      whyIntro: 'Revenus variables, responsabilités partagées et argent réparti rendent « faites juste un meilleur budget » insuffisant. Il manque une vue d’ensemble, pas de la volonté.',
+      mapMpesa: 'M-Pesa',
+      mapCash: 'Espèces',
+      mapShop: 'Commerce',
+      mapBills: 'Factures',
+      mapLedger: 'Une vue claire',
+      recordsTitle: 'Les traces sont éparpillées',
+      recordsBody: 'Messages M-Pesa, espèces, banque, ventes et note sur le téléphone ne deviennent pas automatiquement un seul historique fiable.',
+      balanceTitle: 'Le solde cache les engagements',
+      balanceBody: 'Le chiffre affiché peut déjà inclure loyer, frais, stock ou dette. Un seul solde ne dit pas ce qui est vraiment disponible.',
+      timingTitle: 'Vos revenus ont leur propre rythme',
+      timingBody: 'Travail ponctuel, commerce et paiements clients peuvent varier. Les factures fixes gardent leurs dates. Le plan doit prévoir les deux.',
+      note3: 'Qu’est-ce qui rendrait la prochaine décision plus claire ?',
+      back2: '← Revenir au quotidien',
+      next3: 'Définissons ce qui aiderait →',
+      step4Label: '04 / 05 · Ce qui aiderait',
+      guide4: 'Demandons des outils utiles, pas de la magie. Aucune appli ne peut obliger quelqu’un à tenir sa promesse.',
+      whatEyebrow: 'UNE AIDE PLUS UTILE',
+      whatTitle: 'Pas une leçon de plus.<br>Un <span class="accent">prochain pas plus clair.</span>',
+      whatIntro: 'Un outil financier utile doit montrer ce qui s’est passé, ce qui est déjà engagé et les choix possibles, sans prétendre diriger votre vie.',
+      principleHint: 'Touchez chaque étape pour en savoir plus.',
+      principleCapture: '01 / RASSEMBLER',
+      principleSee: '02 / VOIR',
+      principleTrack: '03 / SUIVRE',
+      principlePlan: '04 / PLANIFIER',
+      captureTitle: 'Rassembler les traces',
+      captureBody: 'Importez les transactions que vous choisissez, puis vérifiez les suggestions avant de les ajouter à vos registres.',
+      commitTitle: 'Distinguer solde et engagements',
+      commitBody: 'Afficher factures, budgets et dépenses à venir avec le solde, pour que « disponible » signifie plus qu’un chiffre.',
+      debtTitle: 'Noter qui doit quoi',
+      debtBody: 'Gardez les montants, dates et paiements visibles. Une trace aide au suivi ; elle ne garantit pas le remboursement.',
+      rhythmTitle: 'Prévoir le vrai rythme de vie',
+      rhythmBody: 'Faire une place aux revenus variables et aux priorités quotidiennes, avec des registres accessibles même hors ligne.',
+      note4: 'Voyons maintenant comment PesaPlanner répond à ces besoins.',
+      back3: '← Revenir à ce qui se cache dessous',
+      next4: 'Montrez-moi PesaPlanner →',
+      back4: '← Revenir à ce qui aiderait',
+      step5Label: '05 / 05 · Comment PesaPlanner aide',
+      guide5: 'Voici comment PesaPlanner garde une trace claire. L’appli ne fera pas payer un débiteur, mais elle aide à garder le fil.',
+      watchDemo: 'Voir la démonstration',
+      seePlans: 'Voir les offres',
+      solution: {
+        detail: 'Voyez ce qui est entré, ce qui est déjà réservé et ce qui peut rester. Vos registres restent sur votre appareil, même hors connexion.',
+        questions: [
+          { title: 'Qui a envoyé l’argent, et à quelle caisse ?', answer: 'Analysez les messages M-Pesa compatibles ou importez un relevé. Vérifiez chaque transaction suggérée avant de l’enregistrer.' },
+          { title: 'Où passent les petites dépenses ?', answer: 'Classez les dépenses et comparez les périodes. Chaque collation semble anodine ; le total hebdomadaire raconte une autre histoire.' },
+          { title: 'Quelles dépenses ont déjà leur part ?', answer: 'Suivez factures, charges récurrentes et dettes avant de dépenser deux fois le même shilling.' },
+          { title: 'Que puis-je raisonnablement payer ensuite ?', answer: 'L’estimation tient compte des soldes, engagements et dépenses enregistrés. Ce n’est ni un solde bancaire ni une garantie.' }
+        ],
+        disclaimer: 'PesaPlanner n’est ni une banque, ni un prêteur, ni un remplacement de M-Pesa. Il est conçu pour la réalité financière kényane : salaire, messages M-Pesa, stock du commerce, matatu, loyer, frais scolaires, HELB, factures du foyer, revenus irréguliers et dettes qui devaient être réglées « kesho ». Vos données et vos choix restent les vôtres.',
+        slogan: '« Nitajipanga » est une belle promesse. Donnons-lui des faits pour la soutenir.'
+      }
+    }
+  };
+
+  function updateJourneyCopy() {
+    var language = languagePicker ? languagePicker.value : 'mix';
+    var localized = journeyCopy[language] || journeyCopy.mix;
+    document.querySelectorAll('[data-journey-copy]').forEach(function (node) {
+      var value = node.getAttribute('data-journey-copy').split('.').reduce(function (copy, key) {
+        return copy == null ? undefined : copy[key];
+      }, localized);
+      if (value === undefined) return;
+      if (node.hasAttribute('data-journey-html')) node.innerHTML = value;
+      else node.textContent = value;
+    });
+  }
+  updateJourneyCopy();
+  if (languagePicker) languagePicker.addEventListener('change', updateJourneyCopy);
+  window.pesaPlannerUpdateJourneyCopy = updateJourneyCopy;
+
+  var trail = document.getElementById('journeyProblemTrack');
+  if (trail) {
+    var trailPath = trail.querySelector('.journey-trail-track');
+    var progressPath = trail.querySelector('.journey-trail-progress');
+    var orb = trail.querySelector('.journey-trail-orb');
+    var halo = trail.querySelector('.journey-trail-halo');
+    var pathLength = trailPath.getTotalLength();
+    var trailFrame = 0;
+    progressPath.style.strokeDasharray = pathLength;
+
+    function updateTrail() {
+      var bounds = trail.getBoundingClientRect();
+      var progress = bounds.height
+        ? Math.max(0, Math.min(1, (window.innerHeight / 2 - bounds.top) / bounds.height))
+        : 0;
+      var point = trailPath.getPointAtLength(pathLength * progress);
+      progressPath.style.strokeDashoffset = pathLength * (1 - progress);
+      orb.setAttribute('cx', point.x);
+      orb.setAttribute('cy', point.y);
+      halo.setAttribute('cx', point.x);
+      halo.setAttribute('cy', point.y);
+    }
+    function scheduleTrailUpdate() {
+      if (trailFrame) return;
+      trailFrame = window.requestAnimationFrame(function () {
+        trailFrame = 0;
+        updateTrail();
+      });
+    }
+    window.addEventListener('scroll', scheduleTrailUpdate, { passive: true });
+    window.addEventListener('resize', scheduleTrailUpdate);
+    updateTrail();
+  }
+
+  var chapters = document.querySelectorAll('[data-journey-guide-chapter]');
+  if ('IntersectionObserver' in window && chapters.length) {
+    var visibleChapters = new Set();
+    var guideObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          visibleChapters.add(entry.target);
+          entry.target.classList.add('journey-in-view');
+        } else {
+          visibleChapters.delete(entry.target);
+          entry.target.classList.remove('journey-in-view');
+        }
+      });
+      document.body.classList.toggle('journey-guide-active', visibleChapters.size > 0);
+    }, { rootMargin: '-28% 0px -28% 0px', threshold: 0 });
+    chapters.forEach(function (chapter) { guideObserver.observe(chapter); });
+  }
+})();
+</script>
+<script>
+(function () {
+  var problem = document.getElementById('problem');
+  if (problem) {
+    var quote = problem.querySelector('.problem-intro .quote');
+    var intro = problem.querySelector('.problem-intro .side-note');
+    if (quote) quote.setAttribute('data-journey-copy', 'problem.quote');
+    if (intro) intro.setAttribute('data-journey-copy', 'problem.intro');
+    problem.querySelectorAll('.journey-problems .p-card').forEach(function (card, index) {
+      var painPath = 'problem.pain.' + index + '.';
+      var number = card.querySelector('.num');
+      var title = card.querySelector('h3');
+      var body = card.querySelector('p');
+      var tag = card.querySelector('.tag');
+      if (number) number.textContent = String(index + 1).padStart(2, '0');
+      if (title) title.setAttribute('data-journey-copy', painPath + 'title');
+      if (body) body.setAttribute('data-journey-copy', painPath + 'body');
+      if (tag) tag.setAttribute('data-journey-copy', painPath + 'tag');
+    });
+  }
+
+  var solution = document.getElementById('solution');
+  if (solution) {
+    var solutionParagraphs = solution.querySelectorAll('.solution-inner > p');
+    if (solutionParagraphs[1]) solutionParagraphs[1].setAttribute('data-journey-copy', 'solution.detail');
+    solution.querySelectorAll('.q-item').forEach(function (item, index) {
+      var question = index + 1;
+      var label = item.querySelector('.q-num');
+      var title = item.querySelector('summary');
+      var answer = item.querySelector('.q-answer');
+      if (label) label.textContent = String(question).padStart(2, '0');
+      if (title) title.setAttribute('data-journey-copy', 'solution.questions.' + index + '.title');
+      if (answer) answer.setAttribute('data-journey-copy', 'solution.questions.' + index + '.answer');
+    });
+    var disclaimer = solution.querySelector('.reveal[style*="text-align:center"] > p:first-child');
+    var slogan = solution.querySelector('.reveal[style*="text-align:center"] > p.serif');
+    if (disclaimer) disclaimer.setAttribute('data-journey-copy', 'solution.disclaimer');
+    if (slogan) slogan.setAttribute('data-journey-copy', 'solution.slogan');
+  }
+  if (window.pesaPlannerUpdateJourneyCopy) window.pesaPlannerUpdateJourneyCopy();
+
+  var pageNumber = Number(document.documentElement.dataset.journeyRoute);
+  if (!pageNumber) return;
+
+  var pageIds = ['problem', 'journey-day', 'journey-why', 'journey-what', 'solution'];
+  var activePage = document.getElementById(pageIds[pageNumber - 1]);
+  if (!activePage) return;
+
+  document.body.classList.add('journey-page-mode');
+  document.body.dataset.journeyPage = String(pageNumber);
+  activePage.classList.add('journey-active-page');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  var progress = document.createElement('div');
+  progress.className = 'journey-page-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  progress.style.setProperty('--journey-page-progress', (pageNumber * 20) + '%');
+  var progressFill = document.createElement('span');
+  progressFill.className = 'journey-page-progress-fill';
+  progress.appendChild(progressFill);
+  activePage.insertBefore(progress, activePage.firstChild);
+
+  var heading = activePage.querySelector('h2');
+  if (heading) document.title = heading.innerText.replace(/\s+/g, ' ').trim() + ' | PesaPlanner';
+  if (pageNumber === 5 && new URLSearchParams(location.search).get('arrival') === 'shatter') {
+    document.body.classList.add('journey-solution-arrive');
+  }
+
+  document.querySelectorAll('.nav a[href^="#"]').forEach(function (link) {
+    link.setAttribute('href', 'index.html' + link.getAttribute('href'));
+  });
+
+  activePage.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    var target = link.getAttribute('href');
+    var targetPage = pageIds.indexOf(target.slice(1)) + 1;
+    if (targetPage) {
+      var destination = '?journey=' + targetPage;
+      if (pageNumber === 4 && targetPage === 5) destination += '&arrival=shatter';
+      link.setAttribute('href', destination);
+      if (pageNumber === 4 && targetPage === 5) {
+        link.addEventListener('click', function (event) {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          event.preventDefault();
+          if (document.body.classList.contains('journey-shattering')) return;
+          document.body.classList.add('journey-shattering');
+
+          var overlay = document.createElement('div');
+          overlay.className = 'journey-shatter-overlay';
+          overlay.setAttribute('aria-hidden', 'true');
+          overlay.innerHTML = '<div class="journey-shatter-card"><img src="buddy_smug.png" alt="" aria-hidden="true"><div><span class="journey-shatter-kicker" data-journey-copy="shatterKicker"></span><h2 data-journey-copy="shatterTitle"></h2><p data-journey-copy="shatterBody"></p></div></div><svg class="journey-shatter-shards" viewBox="0 0 1000 1000" preserveAspectRatio="none"><polygon points="0,0 500,0 500,500"></polygon><polygon points="0,0 500,500 0,1000"></polygon><polygon points="0,1000 500,500 500,1000"></polygon><polygon points="500,0 1000,0 500,500"></polygon><polygon points="1000,0 1000,1000 500,500"></polygon><polygon points="500,500 1000,1000 500,1000"></polygon></svg>';
+          document.body.appendChild(overlay);
+          if (window.pesaPlannerUpdateJourneyCopy) window.pesaPlannerUpdateJourneyCopy();
+          window.setTimeout(function () {
+            window.location.assign(destination);
+          }, 2800);
+        });
+      }
+    } else {
+      link.setAttribute('href', 'index.html' + target);
+    }
+  });
 })();
 </script>
 </body>
