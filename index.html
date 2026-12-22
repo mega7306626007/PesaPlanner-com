@@ -870,6 +870,9 @@ body.journey-solution-arrive #solution .solution-inner{animation:journey-solutio
 .shot:hover{transform:translateY(-4px);border-color:rgba(245,196,81,.62);box-shadow:0 22px 44px rgba(0,0,0,.32)}
 .shot img{width:100%;height:100%;object-fit:contain;display:block;border-radius:15px;background:#081329;transition:transform .5s var(--ease)}
 .shot:hover img{transform:scale(1.015)}
+.shot--scrollable .shot-scroll-viewport{width:100%;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:rgba(245,196,81,.8) rgba(158,180,221,.16);scrollbar-width:thin;border-radius:15px;background:#081329}
+.shot--scrollable .shot-scroll-viewport img{width:min(100%,220px);height:auto;object-fit:initial;margin:0 auto;border-radius:0}
+.shot--scrollable:hover .shot-scroll-viewport img{transform:none}
 .shot:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
 .shot figcaption{position:absolute;left:18px;right:18px;bottom:18px;padding:10px 13px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(5,10,24,.78);backdrop-filter:blur(8px);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.4}
 .shot figcaption::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue-bright),transparent)}
@@ -1908,9 +1911,11 @@ body.journey-solution-arrive #solution .solution-inner{animation:journey-solutio
     <div class="sec-head reveal">
       <span class="sec-eyebrow">Inside the app · 02.75</span>
       <h2>PesaPlanner, screen by <span class="accent">screen.</span></h2>
-      <p>Leo home, insights, HELB import, meal planner, shop, report, savings, and campus chat — real screens from PesaPlanner. Select any screen to open it full-size; zoom in to read the details.</p>
+      <p>Leo home, insights, HELB import, meal planner, shop, report, savings, and campus chat — real screens from PesaPlanner, alongside the Alive and Flow tab mockups. Scroll the tall Flow tab preview or select any image to open it full-size.</p>
     </div>
     <div class="screenshot-grid reveal">
+      <figure class="shot"><img src="alive-concept.png" alt="PesaPlanner Alive concept mockup showing Leo Home, Watu, and Mum screens"><figcaption>Alive concept · 3 screens</figcaption></figure>
+      <figure class="shot shot--scrollable"><div class="shot-scroll-viewport"><img src="flow-tab-mockup.png" alt="Tall Flow tab screen mockup showing the full screen from top to bottom"></div><figcaption>Flow tab · scroll to explore</figcaption></figure>
       <figure class="shot"><img src="pesa-leo-home.png" alt="Leo home screen"><figcaption>Leo home</figcaption></figure>
       <figure class="shot"><img src="pesa-insights.png" alt="Insights screen"><figcaption>Insights</figcaption></figure>
       <figure class="shot"><img src="pesa-helb.png" alt="HELB import screen"><figcaption>HELB import</figcaption></figure>
